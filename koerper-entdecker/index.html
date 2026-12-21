@@ -78,8 +78,9 @@ header h1{margin:0;font-size:30px;color:#fff;-webkit-text-stroke:6px var(--ink);
   .tab{flex:none;width:60px;max-width:none;min-height:48px;font-size:11px;padding:2px;border-width:3px;gap:0}.tab svg{width:26px;height:26px}
 }
 /* Innenansicht */
-#look{margin-top:12px;padding:8px 20px;font-size:22px;display:flex;align-items:center;gap:10px;background:var(--sun);animation:wob 1.6s ease-in-out infinite}
-#look svg{width:34px;height:34px}
+#look,#zdeep{margin-top:12px;padding:8px 20px;font-size:22px;display:flex;align-items:center;gap:10px;background:var(--sun);animation:wob 1.6s ease-in-out infinite}
+#look svg,#zdeep svg{width:34px;height:34px}
+#zdepth{margin-left:auto;display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:45%}#zdepth i{width:14px;height:14px;border-radius:50%;border:2.5px solid var(--ink);background:#fff}#zdepth i.on{background:var(--sun)}#zdepth i.now{background:var(--ink)}
 @keyframes wob{50%{transform:scale(1.06)}}
 #zoom{position:fixed;inset:0;z-index:40;display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,34vw);grid-template-rows:auto minmax(0,1fr);
   grid-template-areas:"zh zh" "zs zi";gap:10px;padding:max(10px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));background:linear-gradient(var(--zc,#ffd0d6),#fff)}
@@ -132,11 +133,12 @@ header h1{margin:0;font-size:30px;color:#fff;-webkit-text-stroke:6px var(--ink);
   </aside>
 </div>
 <div id="zoom" hidden>
-  <div class="zhead"><button id="zback" aria-label="Zurück zum Körper"><svg viewBox="0 0 24 24"><path d="M15 5 L8 12 L15 19" stroke="#2a1f3d" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Zurück</button><h2 id="ztitle"></h2></div>
+  <div class="zhead"><button id="zback" aria-label="Zurück zum Körper"><svg viewBox="0 0 24 24"><path d="M15 5 L8 12 L15 19" stroke="#2a1f3d" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Zurück</button><h2 id="ztitle"></h2><div id="zdepth" aria-hidden="true"></div></div>
   <svg id="zsvg" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid meet" aria-label="Innenansicht"></svg>
-  <div id="zside"><div id="zinfo"><h3><span id="zname"></span><button id="zagain" aria-label="Nochmal vorlesen"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#2a1f3d"/><path d="M16 8.5c1.5 1.8 1.5 5.2 0 7M18.6 6c2.8 3.3 2.8 8.7 0 12" stroke="#2a1f3d" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button></h3><p id="ztext"></p></div></div>
+  <div id="zside"><div id="zinfo"><h3><span id="zname"></span><button id="zagain" aria-label="Nochmal vorlesen"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#2a1f3d"/><path d="M16 8.5c1.5 1.8 1.5 5.2 0 7M18.6 6c2.8 3.3 2.8 8.7 0 12" stroke="#2a1f3d" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button></h3><p id="ztext"></p></div><button id="zdeep" hidden><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5" fill="#bfe9ff" stroke="#2a1f3d" stroke-width="2.5"/><path d="M15 15 L21 21" stroke="#2a1f3d" stroke-width="3.5" stroke-linecap="round"/></svg><span>Noch tiefer</span></button></div>
 </div>
 <script src="details.js"></script>
+<script src="tiefer.js"></script>
 <script>
 {
 const NAME=window.SPIELER;
@@ -574,10 +576,18 @@ function frame(now){
 // ---------- Innenansicht ----------
 const LOOK={haut:{auge:'auge',ohr:'ohr',bauch:'haut',arm:'haut',bein:'haut',hand:'haut',fuss:'haut',haare:'haut'},organe:{dickdarm:'dickdarm',herz:'herz',lunge:'lunge',gehirn:'gehirn',magen:'magen',duenndarm:'darm',nieren:'niere',leber:'leber',blase:'blase'},muskeln:{gesicht:'muskel',schulter:'muskel',bizeps:'muskel',brust:'muskel',bauchm:'muskel',oberschenkel:'muskel',wade:'muskel'},skelett:{schaedel:'knochen',kiefer:'knochen',schluesselbein:'knochen',rippen:'knochen',wirbel:'knochen',becken:'knochen',armk:'knochen',handk:'knochen',femur:'knochen',knie:'gelenk',schienbein:'knochen'},blut:{herz:'herz',arterien:'blut',venen:'blut',puls:'blut'},nerven:{gehirn:'gehirn',rueckenmark:'nerv',nerven:'nerv'}};
 let ZD=null,ZS=null,zsel=null,zThump=0;
-function openDetail(k){const D=window.KOERPER_DETAILS[k];if(!D)return;speechSynthesis&&speechSynthesis.cancel();
+let ZSTK=[];
+function openDetail(k){ZSTK=[k];showDetail(k)}
+function showDetail(k){const D=window.KOERPER_DETAILS[k];if(!D)return;speechSynthesis&&speechSynthesis.cancel();
   ZD=D;ZS={};zsel=null;$('zsvg').innerHTML=D.svg()+`<g id="ztag" pointer-events="none" opacity="0"><path d="" fill="none" stroke="${INK}" stroke-width="3"/><rect rx="14" fill="#fff" stroke="${INK}" stroke-width="3"/><text text-anchor="middle" style="font:700 20px Fredoka,system-ui,sans-serif;fill:${INK}"></text></g>`;
   D.init(ZS);$('zoom').style.setProperty('--zc',D.c);$('ztitle').textContent=D.n;$('zname').textContent=D.n;$('ztext').textContent=D.intro;
-  $('zoom').hidden=false;zThump=performance.now()+8000;SFX.zap();lastSay=D.intro;say(D.intro)}
+  let n=0,x=D;while(x&&x.tiefer&&n<20){x=window.KOERPER_DETAILS[x.tiefer];n++}
+  $('zdepth').innerHTML=ZSTK.map((_,i)=>`<i class="${i===ZSTK.length-1?'now':'on'}"></i>`).join('')+'<i></i>'.repeat(n);
+  const z=$('zdeep');z.hidden=!(D.tiefer||D.ende);z.querySelector('span').textContent=D.ende?'Wieder auftauchen':'Noch tiefer';
+  $('zoom').hidden=false;zThump=performance.now()+8000;SFX.zap();lastSay=D.intro;
+  say(D.intro+(ZSTK.length===1&&D.tiefer?' Mit der Lupe geht es noch tiefer hinein!':''))}
+function zDeeper(){if(!ZD)return;if(ZD.ende){ZSTK=[ZSTK[0]];showDetail(ZSTK[0]);return}if(ZD.tiefer){ZSTK.push(ZD.tiefer);showDetail(ZD.tiefer)}}
+function zUp(){ZSTK.pop();if(ZSTK.length)showDetail(ZSTK[ZSTK.length-1]);else closeDetail()}
 function closeDetail(){$('zoom').hidden=true;$('zsvg').innerHTML='';ZD=null;ZS=null;try{speechSynthesis.cancel()}catch(e){}}
 let ztagT=0;
 function zTag(text,x,y){const g=$('ztag'),tx=g.querySelector('text'),r=g.querySelector('rect'),ln=g.querySelector('path');
@@ -594,9 +604,9 @@ $('zsvg').addEventListener('pointerdown',e=>{au();if(!ZD)return;const el=e.targe
   zTag(P2.n.replace(/^(Der|Die|Das) /,''),q.x,q.y);$('zname').textContent=P2.n;$('ztext').textContent=P2.f;lastSay=P2.n+'. '+P2.f;say(lastSay);
   if(id==='klappen'||id==='muskel'||ZD===window.KOERPER_DETAILS.herz)zThump=performance.now()+6000});
 $('look').addEventListener('click',()=>openDetail($('look').dataset.k));
-$('zback').addEventListener('click',closeDetail);
+$('zback').addEventListener('click',zUp);$('zdeep').addEventListener('click',zDeeper);
 $('zagain').addEventListener('click',()=>say(lastSay));
-addEventListener('keydown',e=>{if(e.key==='Escape'&&ZD)closeDetail()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&ZD)zUp()});
 
 // Start
 buildSVG();initDots();setLayer('haut',true);
