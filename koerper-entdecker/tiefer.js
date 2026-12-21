@@ -251,7 +251,7 @@
         kraft: { n: 'Die starke Kraft', f: 'Eine riesige Kraft klebt die Kugeln zusammen. Sie heißt starke Kraft. Sie ist die stärkste Kraft, die es gibt.' }
       },
       svg() {
-        seed = 21; const N = o.p + o.n, r = o.r; const T = Array.from({ length: N }, (_, i) => i < o.p ? 'p' : 'n').sort(() => rnd() - .5); let s = '';
+        seed = 21; const N = o.p + o.nn, r = o.r; const T = Array.from({ length: N }, (_, i) => i < o.p ? 'p' : 'n').sort(() => rnd() - .5); let s = '';
         const R = r * 1.05 * Math.sqrt(N + .5);
         s += `<circle id="t_kr" cx="200" cy="200" r="${R + 26}" fill="#fff59d" fill-opacity=".5" stroke="#ffb000" stroke-width="6" stroke-dasharray="14 10" data-z="kraft"/>`;
         T.forEach((t, i) => { const rr = r * 1.05 * Math.sqrt(i + .5), a = i * 2.39996; s += `<g class="t_nu" data-x="${(200 + Math.cos(a) * rr).toFixed(1)}" data-y="${(200 + Math.sin(a) * rr).toFixed(1)}" data-z="${t === 'p' ? 'proton' : 'neutron'}"><circle r="${r}" fill="${t === 'p' ? '#ff5c7a' : '#b8b8c8'}" stroke="${INK}" stroke-width="3"/><circle cx="${-r * .35}" cy="${-r * .35}" r="${r * .25}" fill="#fff" opacity=".5"/>${t === 'p' ? `<text y="${r * .3}" text-anchor="middle" style="font:700 ${r * .9}px Fredoka,sans-serif;fill:#fff" pointer-events="none">+</text>` : ''}</g>`; });
@@ -262,8 +262,8 @@
     };
   }
   const PF = 'Die roten Kugeln sind Protonen. Wie viele Protonen ein Atom hat, bestimmt, was es ist. Sechs Protonen heißt Kohlenstoff, sechsundzwanzig Protonen heißt Eisen.';
-  Z_.kern_c = kern({ n: 'Der Atomkern', p: 6, n: 6, r: 34, pf: PF, lab: '6 Protonen und 6 Neutronen', intro: 'Wir sind im Atomkern! Er besteht aus sechs roten Protonen und sechs grauen Neutronen, ganz fest zusammengeklebt.' });
-  Z_.kern_fe = kern({ n: 'Der Eisen-Atomkern', p: 26, n: 30, r: 18, pf: PF, lab: '26 Protonen und 30 Neutronen', intro: 'Wir sind im Atomkern vom Eisen! Er besteht aus sechsundzwanzig roten Protonen und dreißig grauen Neutronen, ganz fest zusammengeklebt.' });
+  Z_.kern_c = kern({ n: 'Der Atomkern', p: 6, nn: 6, r: 34, pf: PF, lab: '6 Protonen und 6 Neutronen', intro: 'Wir sind im Atomkern! Er besteht aus sechs roten Protonen und sechs grauen Neutronen, ganz fest zusammengeklebt.' });
+  Z_.kern_fe = kern({ n: 'Der Eisen-Atomkern', p: 26, nn: 30, r: 18, pf: PF, lab: '26 Protonen und 30 Neutronen', intro: 'Wir sind im Atomkern vom Eisen! Er besteht aus sechsundzwanzig roten Protonen und dreißig grauen Neutronen, ganz fest zusammengeklebt.' });
 
   // ---------------- PROTON ----------------
   Z_.proton = {
