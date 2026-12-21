@@ -795,5 +795,86 @@
     }
   };
 
-  window.KOERPER_DETAILS = { herz, lunge, gehirn, magen, darm, niere, leber, blase, haut, dickdarm, auge, ohr, muskel, knochen, gelenk, blut, nerv };
+
+  // ---------------- MUND ----------------
+  const tooth = (x, y, w, h, up, z, id) => { const t = up ? y : y + h, b = up ? y + h : y, r = 8;
+    return `<path${id ? ` id="${id}"` : ''} d="M${x} ${t} L${x + w} ${t} L${x + w} ${b - (up ? r : -r)} Q${x + w} ${b} ${x + w - r} ${b} L${x + r} ${b} Q${x} ${b} ${x} ${b - (up ? r : -r)} Z" fill="#fffdf4" stroke="${INK}" stroke-width="3" data-z="${z}"/>`; };
+  const fang = (x, y, up) => { const t = up ? y : y + 36, p = up ? y + 40 : y - 4; return `<path d="M${x} ${t} L${x + 28} ${t} L${x + 24} ${(t + p) / 2} L${x + 14} ${p} L${x + 4} ${(t + p) / 2} Z" fill="#fffdf4" stroke="${INK}" stroke-width="3" stroke-linejoin="round" data-z="eck"/>`; };
+  const mund = {
+    n: 'Der Mund von innen', c: '#ffe0e4',
+    intro: 'Mach mal den Mund ganz weit auf! So sieht er von innen aus: oben und unten die Zähne, in der Mitte die Zunge und hinten das Zäpfchen.',
+    parts: {
+      lippen: { n: 'Die Lippen', f: 'Die Lippen sind ganz empfindlich. Damit kannst du pusten, pfeifen und Küsschen geben.' },
+      schneide: { n: 'Die Schneidezähne', f: 'Mit den Schneidezähnen vorne beißt du ab, zum Beispiel ein Stück vom Apfel.' },
+      eck: { n: 'Die Eckzähne', f: 'Die Eckzähne sind spitz. Damit kannst du gut festhalten und abreißen.' },
+      backen: { n: 'Die Backenzähne', f: 'Die Backenzähne hinten sind breit. Damit zermahlst du das Essen zu Brei.' },
+      wackel: { n: 'Der Wackelzahn', f: 'Das ist ein Wackelzahn! Mit ungefähr sechs Jahren fallen die Milchzähne aus. Darunter wächst schon ein großer Zahn, der bleibt dein ganzes Leben.' },
+      zunge: { n: 'Die Zunge', f: 'Die Zunge ist ein starker Muskel. Sie schiebt das Essen hin und her und hilft dir beim Sprechen.' },
+      knospen: { n: 'Die Geschmacksknospen', f: 'Auf der Zunge sitzen tausende Geschmacksknospen. Damit schmeckst du süß, sauer, salzig und bitter.' },
+      gaumen: { n: 'Der Gaumen', f: 'Der Gaumen ist das Dach von deinem Mund. Vorne ist er hart, hinten ist er weich.' },
+      zaepfchen: { n: 'Das Zäpfchen', f: 'Das Zäpfchen hängt hinten oben im Mund. Beim Schlucken hilft es, dass kein Essen in die Nase rutscht.' },
+      speichel: { n: 'Der Speichel', f: 'Im Mund ist immer Spucke. Sie macht das Essen schön rutschig und fängt schon mit dem Verdauen an.' },
+      rachen: { n: 'Der Rachen', f: 'Hinten im Mund geht es in den Hals. Von hier rutscht das Essen in die Speiseröhre.' }
+    },
+    svg: () => `<ellipse cx="200" cy="200" rx="182" ry="156" fill="#e8737f" stroke="${INK}" stroke-width="5" data-z="lippen"/>
+      <ellipse cx="200" cy="200" rx="150" ry="124" fill="#8c2a43" stroke="${INK}" stroke-width="4"/>
+      <ellipse cx="200" cy="196" rx="62" ry="52" fill="#4d0f22" data-z="rachen"/>
+      <path d="M66 156 C88 96 312 96 334 156 C292 134 108 134 66 156Z" fill="#f08ca0" stroke="${INK}" stroke-width="3" data-z="gaumen"/>
+      <path d="M150 126 Q200 116 250 126 M160 138 Q200 130 240 138" stroke="#d96a82" stroke-width="3" fill="none" pointer-events="none"/>
+      <path id="z_uv" d="M188 136 C186 166 190 190 200 194 C210 190 214 166 212 136Z" fill="#f08ca0" stroke="${INK}" stroke-width="3" data-z="zaepfchen"/>
+      <g id="z_tg" data-z="zunge"><path d="M86 304 C84 232 148 210 200 210 C252 210 316 232 314 304 C270 326 130 326 86 304Z" fill="#ff8fa3" stroke="${INK}" stroke-width="4"/>
+        <path d="M200 226 C198 256 200 280 200 300" stroke="#e0627c" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <g data-z="knospen">${[[140, 250], [160, 236], [176, 262], [226, 262], [240, 236], [262, 252], [150, 280], [250, 282], [184, 240], [216, 240], [120, 272], [280, 274]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5.5" fill="#ffc2cc" stroke="#e0627c" stroke-width="2"/>`).join('')}</g></g>
+      <g id="z_sp" data-z="speichel"></g>
+      <g>${tooth(150, 84, 24, 38, 1, 'schneide')}${tooth(176, 82, 24, 40, 1, 'schneide')}${tooth(200, 82, 24, 40, 1, 'schneide')}${tooth(226, 84, 24, 38, 1, 'schneide')}
+        ${fang(120, 98, 1)}${fang(252, 98, 1)}${tooth(86, 120, 32, 26, 1, 'backen')}${tooth(282, 120, 32, 26, 1, 'backen')}
+        ${tooth(152, 278, 22, 34, 0, 'schneide')}${tooth(176, 280, 22, 34, 0, 'wackel', 'z_wz')}${tooth(202, 280, 22, 34, 0, 'schneide')}${tooth(226, 278, 22, 34, 0, 'schneide')}
+        ${fang(122, 268, 0)}${fang(250, 268, 0)}${tooth(88, 256, 32, 26, 0, 'backen')}${tooth(280, 256, 32, 26, 0, 'backen')}</g>
+      ${label(187, 340, 'Wackelzahn')}`,
+    init(s) { s.t = 0; const g = Z('z_sp'); s.d = [[106, 236], [294, 236], [128, 300]].map(([x, y], i) => ({ e: (() => { const e = document.createElementNS(NS, 'path'); e.setAttribute('d', 'M0 -9 C5 -2 7 3 0 7 C-7 3 -5 -2 0 -9Z'); e.setAttribute('fill', '#bfe6ff'); e.setAttribute('stroke', INK); e.setAttribute('stroke-width', 2); g.appendChild(e); return e; })(), x, y, k: i * .33 })); },
+    tick(s, dt, api) {
+      s.t += dt; Z('z_uv').setAttribute('transform', `rotate(${Math.sin(s.t * 2.2) * 7} 200 136)`);
+      Z('z_tg').setAttribute('transform', `translate(0 ${Math.sin(s.t * 1.6) * 4})`);
+      const w = api && api.sel === 'wackel' ? 9 : 3; Z('z_wz').setAttribute('transform', `rotate(${Math.sin(s.t * 9) * w} 187 280)`);
+      for (const d of s.d) { const f = (s.t * .3 + d.k) % 1; d.e.setAttribute('transform', `translate(${d.x} ${d.y + f * 14}) scale(${.4 + f * .8})`); d.e.setAttribute('opacity', f > .85 ? (1 - f) / .15 : 1); }
+    }
+  };
+
+  // ---------------- NASE ----------------
+  const nase = {
+    n: 'Die Nase von innen', c: '#ffe8d6',
+    intro: 'Das ist deine Nase von innen, von der Seite aufgeschnitten. Die Luft strömt durch die Nasenlöcher hinein und hinten in den Hals. Der Duft von der Blume steigt nach oben zum Riechfeld.',
+    parts: {
+      nasenloch: { n: 'Die Nasenlöcher', f: 'Durch die zwei Nasenlöcher strömt die Luft in deine Nase. Meistens atmest du durch ein Nasenloch mehr als durch das andere. Nach ein paar Stunden wechselt es!' },
+      haare: { n: 'Die Nasenhaare', f: 'Die Nasenhaare sind wie ein Sieb. Sie fangen Staub und kleine Krümel auf, bevor sie in deine Lunge kommen.' },
+      hoehle: { n: 'Die Nasenhöhle', f: 'Die Nasenhöhle ist viel größer, als man denkt. Sie reicht weit nach hinten bis zum Hals.' },
+      muscheln: { n: 'Die Nasenmuscheln', f: 'Diese Wülste machen die Luft warm und feucht, bevor sie in die Lunge kommt. Wie eine kleine Heizung!' },
+      schleim: { n: 'Der Nasenschleim', f: 'Der Schleim ist klebrig und fängt Staub und Keime. Wenn er trocknet, wird daraus ein Popel!' },
+      riech: { n: 'Das Riechfeld', f: 'Ganz oben in der Nase sitzen Millionen Riechzellen. Sie erkennen Gerüche, zum Beispiel Blumen, Pizza oder stinkige Socken.' },
+      riechkolben: { n: 'Der Riechkolben', f: 'Der Riechkolben gehört schon zum Gehirn. Er bekommt die Nachrichten von den Riechzellen. Dann weißt du: Mmh, das riecht gut!' },
+      gaumen: { n: 'Der Gaumen', f: 'Unten trennt der Gaumen die Nase vom Mund. Darum kannst du gleichzeitig kauen und atmen.' },
+      rachen: { n: 'Der Rachen', f: 'Hinten geht die Nase in den Hals über. Von hier strömt die Luft weiter zur Lunge.' }
+    },
+    svg: () => `<path d="M120 0 C120 60 110 120 80 190 C64 228 46 252 56 264 C66 276 92 272 112 268 C110 288 118 300 128 312 C112 330 112 360 130 372 C122 386 120 400 120 400 L400 400 L400 0 Z" fill="#f6c9a3" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M150 0 L400 0 L400 56 C330 50 260 54 200 60 C180 40 160 20 150 0Z" fill="#ffb3c8" stroke="${INK}" stroke-width="3"/>
+      <path d="M128 112 C200 86 300 88 352 104 L352 122 C300 106 200 104 136 130Z" fill="${BONE}" stroke="${INK}" stroke-width="3"/>
+      <g data-z="riechkolben"><ellipse cx="262" cy="74" rx="62" ry="13" fill="#f5c542" stroke="${INK}" stroke-width="3"/>${[214, 242, 270, 298].map(x => `<path d="M${x} 84 L${x + 4} 118" stroke="#f5c542" stroke-width="4"/>`).join('')}</g>
+      <path d="M96 264 C98 220 116 164 146 134 C210 112 300 116 342 132 L342 296 C260 292 180 292 112 296 C100 290 94 278 96 264Z" fill="#ffc9d2" stroke="${INK}" stroke-width="3" data-z="hoehle"/>
+      <path d="M300 292 L342 292 L342 400 L300 400Z" fill="#ffc9d2" data-z="rachen"/><path d="M300 296 L300 400 M342 132 L342 400" stroke="${INK}" stroke-width="3"/>
+      <path d="M190 124 C230 112 290 112 330 124" stroke="#f5c542" stroke-width="11" fill="none" stroke-linecap="round" data-z="riech"/>
+      <g data-z="muscheln">${[[166, 30], [212, 26], [256, 22]].map(([y, h], i) => `<path d="M342 ${y} C${300 - i * 20} ${y - 10} ${236 - i * 30} ${y - 4} ${214 - i * 30} ${y + h / 2} C${240 - i * 30} ${y + h} ${300 - i * 20} ${y + h} 342 ${y + h}Z" fill="#ff8fa3" stroke="${INK}" stroke-width="3"/>`).join('')}</g>
+      <g data-z="schleim">${[[150, 286, 12], [226, 288, 9], [250, 196, 7], [290, 244, 8], [118, 250, 7]].map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="${r * 1.4}" ry="${r}" fill="#c9e86b" stroke="${INK}" stroke-width="2"/>`).join('')}</g>
+      <path d="M112 296 C180 292 260 292 300 294 L300 310 C260 308 180 308 116 312Z" fill="${BONE}" stroke="${INK}" stroke-width="3" data-z="gaumen"/>
+      <ellipse cx="94" cy="272" rx="16" ry="8" fill="#7a1f35" stroke="${INK}" stroke-width="3" data-z="nasenloch"/>
+      <g data-z="haare"><path d="M100 266 L110 250 M108 268 L120 254 M90 266 L98 252" stroke="${INK}" stroke-width="3" stroke-linecap="round"/><circle cx="105" cy="258" r="16" fill="#000" fill-opacity="0"/></g>
+      <g pointer-events="none" transform="translate(40 330)"><path d="M0 0 L4 60" stroke="#2ec95c" stroke-width="5"/>${[0, 72, 144, 216, 288].map(a => `<ellipse cx="0" cy="-12" rx="8" ry="13" fill="#ff7eb6" stroke="${INK}" stroke-width="2" transform="rotate(${a})"/>`).join('')}<circle r="7" fill="#ffd23f" stroke="${INK}" stroke-width="2"/></g>
+      <path id="z_air" d="M94 276 C130 250 180 234 240 232 C290 230 320 250 322 300 L322 400" fill="none"/>
+      <path id="z_duft" d="M50 314 C70 296 90 284 104 268 C150 230 200 170 250 122" fill="none"/><path id="z_rn" d="M262 118 L262 74 C300 70 360 60 400 40" fill="none"/>
+      <g id="z_nd" pointer-events="none"></g>
+      ${label(300, 30, 'Gehirn')}${label(40, 400, 'Blume')}`,
+    init(s) { s.t = 0; s.a = dots('z_nd', 'z_air', 6, 5, '#bfe6ff'); s.f = dots('z_nd', 'z_duft', 3, 5, '#ff7eb6'); s.n = dots('z_nd', 'z_rn', 2, 5, '#fff59d'); },
+    tick(s, dt) { s.t += dt; moveDots(s.a, s.t * .2); moveDots(s.f, s.t * .18); moveDots(s.n, s.t * .5); }
+  };
+
+  window.KOERPER_DETAILS = { herz, lunge, gehirn, magen, darm, niere, leber, blase, haut, dickdarm, auge, ohr, muskel, knochen, gelenk, blut, nerv, mund, nase };
 })();

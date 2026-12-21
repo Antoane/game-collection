@@ -101,6 +101,10 @@
       extra: { id: 'licht', n: 'Die Lichtfänger', f: 'Oben hat die Sehzelle viele kleine Scheiben. Die fangen das Licht ein. Dann schickt die Zelle eine Nachricht zum Gehirn.' } }),
     zelle_ohr: zelle({ form: 'saeule', top: 'haare', col: '#cdeeff', c: '#e8f6ff', n: 'Die Hörzelle', intro: 'In der Schnecke im Ohr stehen Hörzellen in langen Reihen. Sie haben oben winzige Härchen.',
       extra: { id: 'haerchen', n: 'Die Härchen', f: 'Wenn ein Geräusch kommt, wackeln die Härchen, und die Zelle meldet dem Gehirn: Ich höre was!' } }),
+    zelle_zunge: zelle({ form: 'saeule', top: 'zotten', col: '#ffc2cc', c: '#ffe3e8', n: 'Die Geschmackszelle', intro: 'In jeder Geschmacksknospe stecken viele Geschmackszellen. Oben haben sie winzige Fühler, die das Essen schmecken.',
+      extra: { id: 'fuehler', n: 'Die Geschmacks-Fühler', f: 'Mit diesen Fühlern merkt die Zelle, ob etwas süß, sauer, salzig oder bitter ist. Dann schickt sie eine Nachricht zum Gehirn.' } }),
+    zelle_riech: zelle({ form: 'saeule', top: 'haare', col: '#fff3b8', c: '#fffbe0', n: 'Die Riechzelle', intro: 'Ganz oben in der Nase stehen Millionen Riechzellen. Oben haben sie feine Härchen, die Düfte einfangen.',
+      extra: { id: 'riechhaare', n: 'Die Riech-Härchen', f: 'Wenn ein Duft an den Härchen hängen bleibt, schickt die Riechzelle sofort eine Nachricht zum Gehirn.' } }),
     zelle_blut: zelle({ form: 'scheibe', col: '#e63946', dark: '#a4161a', mem: '#ff8a8a', c: '#ffe3e6', n: 'Das rote Blutkörperchen', plasma: { n: 'Die Delle', f: 'In der Mitte ist das rote Blutkörperchen eingedellt, wie ein Kissen, auf das man sich gesetzt hat. So kann es sich durch ganz enge Adern quetschen.' },
       intro: 'Ein rotes Blutkörperchen ist eine kleine Scheibe, in der Mitte eingedellt. Es hat keinen Zellkern. So ist ganz viel Platz für den Sauerstoff.',
       extra: { id: 'haemo', n: 'Das Hämoglobin', f: 'Das rote Blutkörperchen ist vollgepackt mit Hämoglobin. Das hält den Sauerstoff fest und macht das Blut rot.' } })
@@ -336,6 +340,6 @@
 
   Object.assign(D, Z_);
   const START = { herz: 'zelle_herz', lunge: 'zelle_lunge', gehirn: 'zelle_nerv', magen: 'zelle_magen', darm: 'zelle_darm', dickdarm: 'zelle_darm', niere: 'zelle_niere', leber: 'zelle_leber',
-    blase: 'zelle_blase', haut: 'zelle_haut', auge: 'zelle_auge', ohr: 'zelle_ohr', muskel: 'zelle_muskel', knochen: 'zelle_knochen', gelenk: 'zelle_knorpel', blut: 'zelle_blut', nerv: 'zellkern' };
+    blase: 'zelle_blase', haut: 'zelle_haut', auge: 'zelle_auge', ohr: 'zelle_ohr', muskel: 'zelle_muskel', knochen: 'zelle_knochen', gelenk: 'zelle_knorpel', blut: 'zelle_blut', nerv: 'zellkern', mund: 'zelle_zunge', nase: 'zelle_riech' };
   for (const k in START) if (D[k]) D[k].tiefer = START[k];
 })();
