@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spiele</title>
+<link rel="stylesheet" href="fonts/fredoka.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<meta name="theme-color" content="#7fd0ff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Spiele">
+<script src="name.js"></script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'))</script>
+<style>
+:root{color-scheme:light;--ink:#2a1f3d;--sun:#ffd23f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;font:18px/1.35 Fredoka,"Comic Sans MS",system-ui,sans-serif;color:var(--ink);overflow-x:clip;
+  background:radial-gradient(circle at 85% 8%,#ffe27a 0 70px,#ffd23f55 71px 110px,transparent 111px),linear-gradient(#3fa9f5,#a9e2ff 60%,#c9f0ff)}
+header{text-align:center;padding:max(26px,env(safe-area-inset-top)) 16px 10px}
+h1{margin:0;font-size:clamp(40px,9vw,76px);line-height:1.05;color:#fff;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;text-shadow:0 7px 0 var(--ink)}
+header p{margin:12px 0 0;font-size:22px;font-weight:700;color:#fff;text-shadow:0 2px 0 var(--ink)}
+main{max-width:1200px;margin:0 auto;padding:18px 16px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px}
+a.game{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:#fff;border-radius:32px;border:5px solid var(--ink);box-shadow:0 10px 0 var(--ink);overflow:hidden;transition:transform .15s}
+a.game:hover{transform:translateY(-4px) rotate(-.6deg)}
+a.game:active{transform:translateY(6px);box-shadow:0 4px 0 var(--ink)}
+a.game:focus-visible{outline:5px solid #fff;outline-offset:4px}
+.pic{aspect-ratio:16/10;display:block;border-bottom:5px solid var(--ink)}
+.pic svg{width:100%;height:100%;display:block}
+.txt{padding:14px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.txt h2{margin:0;font-size:32px;line-height:1.05}
+.txt p{margin:0;font-size:18px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.tags span{border-radius:20px;padding:4px 12px;font-size:15px;font-weight:700;color:#fff}
+.play{margin-top:10px;align-self:flex-start;background:#2ec95c;color:#fff;border-radius:30px;padding:10px 26px;font-size:24px;font-weight:700;box-shadow:0 5px 0 #1c8f3e}
+footer{text-align:center;padding:0 16px 30px;font-size:16px;color:var(--ink)}
+@media(prefers-reduced-motion:reduce){a.game{transition:none}}
+.nameBtn{margin-top:12px;font:inherit;font-size:16px;color:var(--ink);background:#fff8;border:2px solid var(--ink);border-radius:20px;padding:6px 16px;cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+  <h1><span data-gen></span> Spiele</h1>
+  <p>Such dir ein Spiel aus!</p>
+</header>
+<main id="games"></main>
+<footer>Tipp: In Safari über „Teilen“ → „Zum Home-Bildschirm“ wird diese Seite wie eine App.<br><button class="nameBtn" onclick="SPIELER_AENDERN()">Name ändern</button></footer>
+<script>
+{
+const ink='#2a1f3d';
+const PICS={
+koerper:`<svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#ffe3ec"/><circle cx="60" cy="40" r="22" fill="#fff" opacity=".6"/><circle cx="270" cy="150" r="30" fill="#fff" opacity=".5"/>
+<defs><clipPath id="kL"><rect x="0" y="0" width="160" height="200"/></clipPath><clipPath id="kR"><rect x="160" y="0" width="160" height="200"/></clipPath></defs>
+<g stroke="${ink}" stroke-width="3" stroke-linejoin="round"><g clip-path="url(#kL)"><circle cx="160" cy="52" r="30" fill="#f6c9a3"/><path d="M128 88 Q160 80 192 88 L198 168 Q160 178 122 168Z" fill="#f6c9a3"/><path d="M128 92 L104 150 M192 92 L216 150" stroke="#f6c9a3" stroke-width="16" stroke-linecap="round"/>
+<path d="M132 26 Q160 8 188 26 Q176 34 160 30 Q144 36 132 26Z" fill="#8a4b2a"/><circle cx="149" cy="50" r="3.5" fill="${ink}" stroke="none"/><path d="M146 64 q14 10 28 0" fill="none"/></g>
+<g clip-path="url(#kR)"><circle cx="160" cy="52" r="30" fill="#3d4f8f"/><path d="M128 88 Q160 80 192 88 L198 168 Q160 178 122 168Z" fill="#3d4f8f"/><path d="M128 92 L104 150 M192 92 L216 150" stroke="#3d4f8f" stroke-width="16" stroke-linecap="round"/>
+<circle cx="160" cy="50" r="22" fill="#fbf3dc"/><ellipse cx="170" cy="48" rx="6" ry="6" fill="${ink}" stroke="none"/><path d="M162 112 q22 -8 30 8 M162 128 q22 -8 30 8 M162 144 q20 -6 28 6" fill="none" stroke="#fbf3dc" stroke-width="5"/><path d="M196 98 L212 150" stroke="#fbf3dc" stroke-width="6" stroke-linecap="round"/>
+<path d="M172 118 C160 108 162 98 168 98 C171 98 172 100 172 102 C172 100 173 98 176 98 C182 98 184 108 172 118Z" fill="#e63946" stroke-width="2"/></g>
+<path d="M160 20 V180" stroke-dasharray="6 6"/></g>
+<g transform="translate(248 66) rotate(25)" stroke="${ink}" stroke-width="4"><circle r="24" fill="#bfe9ff" fill-opacity=".7"/><path d="M0 24 V60" stroke-width="10" stroke-linecap="round"/></g></svg>`,
+ballon:`<svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#7fd0ff"/><ellipse cx="80" cy="215" rx="140" ry="50" fill="#4cc36a"/><ellipse cx="260" cy="220" rx="130" ry="50" fill="#3fae57"/>
+${[[70,80,'#ff3b4e',1],[140,60,'#2f6bff',0],[205,90,'#ffd60a',0],[262,55,'#2ec95c',1]].map(([x,y,c,f])=>`<path d="M${x} ${y+48} q-6 18 4 30 q-10 12 0 24" stroke="#555" stroke-width="2" fill="none"/><ellipse cx="${x}" cy="${y}" rx="30" ry="36" fill="${c}" stroke="${ink}" stroke-width="3"/><ellipse cx="${x-10}" cy="${y-14}" rx="6" ry="10" fill="#fff" opacity=".45"/>${f?`<circle cx="${x-9}" cy="${y}" r="4" fill="${ink}"/><circle cx="${x+9}" cy="${y}" r="4" fill="${ink}"/><path d="M${x-10} ${y+11} q10 10 20 0" stroke="${ink}" stroke-width="3" fill="none" stroke-linecap="round"/>`:''}`).join('')}
+<text x="205" y="102" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="34" fill="#fff" stroke="${ink}" stroke-width="3" paint-order="stroke">3</text>
+<text x="140" y="72" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="34" fill="#fff" stroke="${ink}" stroke-width="3" paint-order="stroke">A</text></svg>`,
+flieger:`<svg viewBox="0 0 320 200"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f95f0"/><stop offset="1" stop-color="#bfe8ff"/></linearGradient></defs><rect width="320" height="200" fill="url(#sk)"/>
+<path d="M0 170 Q80 130 160 165 T320 160 V200 H0Z" fill="#6cc47a"/><ellipse cx="250" cy="150" rx="12" ry="38" fill="none" stroke="#ffb000" stroke-width="7"/>
+<g fill="#fff" opacity=".9"><circle cx="60" cy="45" r="16"/><circle cx="80" cy="38" r="20"/><circle cx="100" cy="46" r="14"/></g>
+<g transform="translate(150 100) scale(1.6)" stroke="${ink}" stroke-width="2.2" stroke-linejoin="round"><path d="M-30 -14 L-40 -32 L-46 -32 L-42 0Z" fill="#ff3b4e"/><ellipse cx="0" cy="0" rx="42" ry="15" fill="#ff3b4e"/><rect x="-28" y="-2" width="36" height="5" rx="2.5" fill="#fff" stroke="none" opacity=".85"/><path d="M8 -13 a12 9 0 0 1 24 0Z" fill="#bfefff"/><circle cx="18" cy="-15" r="4" fill="#8a4b2a" stroke="none"/><path d="M10 2 L-8 2 L-18 18 L-6 18Z" fill="#c81e33"/><circle cx="42" cy="0" r="6" fill="#ffd23f"/><ellipse cx="45" cy="0" rx="3" ry="22" fill="#55607a" stroke="none" opacity=".8"/></g>
+<g transform="translate(60 140) scale(.9)" stroke="${ink}" stroke-width="2.2"><ellipse cx="0" cy="0" rx="38" ry="13" fill="#2f6bff"/><path d="M-28 -12 L-38 -28 L-44 -28 L-40 0Z" fill="#2f6bff"/><path d="M8 2 L-8 2 L-16 16 L-4 16Z" fill="#1a46b8"/></g></svg>`,
+kugel:`<svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#bfe9ff"/>
+${[...Array(8)].map((_,i)=>`<rect x="${i*40}" y="160" width="40" height="40" fill="#8a6239"/><rect x="${i*40}" y="160" width="40" height="9" fill="#4cc36a"/>`).join('')}
+<rect x="200" y="120" width="40" height="40" rx="8" fill="#c9925a" stroke="${ink}" stroke-width="2.5"/><circle cx="212" cy="134" r="3" fill="#0004"/><circle cx="228" cy="146" r="3" fill="#0004"/>
+<rect x="244" y="120" width="36" height="36" rx="5" fill="#e0a35f" stroke="${ink}" stroke-width="2.5"/><path d="M250 126 L274 150 M274 126 L250 150" stroke="#9a5f24" stroke-width="3"/>
+<path d="M30 92 l9 18 20 2 -15 13 4 20 -18 -10 -18 10 4 -20 -15 -13 20 -2z" transform="translate(220 -70) scale(.7)" fill="#ffd23f" stroke="${ink}" stroke-width="3"/>
+<g><path d="M110 70 q-6 -30 0 -40" stroke="#555" stroke-width="2" fill="none"/><ellipse cx="110" cy="26" rx="14" ry="17" fill="#ff4f6d" stroke="${ink}" stroke-width="2.5"/></g>
+<g transform="translate(110 118)"><path d="M-14 -34 L-24 -50 L-28 -24Z M14 -34 L24 -50 L28 -24Z" fill="#ffb020" stroke="${ink}" stroke-width="3"/><circle r="42" fill="#ffb020" stroke="${ink}" stroke-width="3.5"/><circle cx="-20" cy="22" r="8" fill="#ff8c1a"/><circle cx="24" cy="-24" r="7" fill="#ff8c1a"/>
+<ellipse cx="-6" cy="-6" rx="10" ry="12" fill="#fff" stroke="${ink}" stroke-width="2.5"/><ellipse cx="22" cy="-6" rx="10" ry="12" fill="#fff" stroke="${ink}" stroke-width="2.5"/><circle cx="-3" cy="-4" r="5" fill="${ink}"/><circle cx="25" cy="-4" r="5" fill="${ink}"/>
+<path d="M2 14 q8 8 16 0" stroke="${ink}" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="-14" cy="14" rx="6" ry="3.5" fill="#ff7f9e99"/><ellipse cx="32" cy="14" rx="6" ry="3.5" fill="#ff7f9e99"/></g></svg>`
+};
+const GAMES=[
+  {n:'Körper-Entdecker',d:'Schau unter die Haut: Muskeln, Knochen, Organe, Blut und Nerven!',pic:'koerper',url:'koerper-entdecker/',tags:[['Entdecken','#e2502a'],['Lernen','#2f6bff']]},
+  {n:'Kullos Kugelwelt',d:'Roll mit Kullo durch zwölf Welten mit Portalen und Schaltern!',pic:'kugel',url:'kugelwelt/',tags:[['Rätsel','#7a5bb5'],['48 Level','#ff8c1a'],['Schwer!','#e2502a']]},
+  {n:'Flieger-Werkstatt',d:'Bau dein eigenes Flugzeug und gewinne das Rennen!',pic:'flieger',url:'flieger-werkstatt/',tags:[['Bauen','#ff8c1a'],['Rennen','#ff3b4e']]},
+  {n:'Ballon-Party',d:'Lass die Ballons platzen und lerne Farben, Zahlen und Buchstaben!',pic:'ballon',url:'ballon-party/',tags:[['Farben','#ff3b4e'],['Zahlen','#2f6bff'],['ABC','#2ec95c']]}
+];
+document.getElementById('games').innerHTML=GAMES.map(g=>`<a class="game" href="${g.url}"><span class="pic">${PICS[g.pic]}</span>
+<span class="txt"><h2>${g.n}</h2><p>${g.d}</p><span class="tags">${g.tags.map(([t,c])=>`<span style="background:${c}">${t}</span>`).join('')}</span><span class="play">Spielen</span></span></a>`).join('');
+}
+</script>
+</body>
+</html>
