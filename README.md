@@ -22,4 +22,5 @@ und [Overture Maps Foundation](https://overturemaps.org), einzelne Gebäude aus 
 [ODbL](https://opendatacommons.org/licenses/odbl/). Die daraus erzeugte Datei `turbo-tour/welt.*.js` steht ebenfalls unter der ODbL.
 Höhen: © offene Daten Österreichs – Digitales Geländemodell (DGM) Österreich; Europe terrain data produced using Copernicus data and
 information funded by the European Union – EU-DEM layers; bereitgestellt als [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/).
+Oberflächen, Himmel und Bäume der hohen Grafikstufen: [Poly Haven](https://polyhaven.com) (CC0).
 3D-Darstellung: [three.js](https://threejs.org) (MIT).

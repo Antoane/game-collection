@@ -51,6 +51,8 @@ h1{margin:0;line-height:1.05;color:#fff;-webkit-text-stroke:5px var(--ink);paint
 #gwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px;width:min(100%,1060px);align-items:start}
 #gprev{width:100%;border-radius:28px;border:4px solid var(--ink);background:radial-gradient(#fff,#ffe9b0)}
 #gwrap h2{margin:0 0 8px;font-size:22px}.reihe{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.reihe button{padding:8px 16px;display:flex;align-items:center;gap:8px}.reihe u{width:22px;height:22px;border-radius:50%;border:2px solid var(--ink)}.farb{width:54px;height:54px;border-radius:50%;border:4px solid #fff}.reihe small{font-size:13px;opacity:.75}.zu{opacity:.65}
+.regler{background:#fffffff0;color:var(--ink);border-radius:22px;padding:10px 18px 12px;width:min(100%,440px);box-shadow:0 5px 0 #0003}.regler label{font-weight:700;font-size:20px}.regler div{display:flex;align-items:center;gap:12px}.regler small{font-size:15px;white-space:nowrap}.regler input{flex:1;height:48px;margin:0;-webkit-appearance:none;appearance:none;background:none;touch-action:none;cursor:pointer}.regler input::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:linear-gradient(90deg,#cfc6e6,#5fd884,#ffd23f)}.regler input::-moz-range-track{height:14px;border-radius:7px;background:linear-gradient(90deg,#cfc6e6,#5fd884,#ffd23f)}.regler input::-webkit-slider-thumb{-webkit-appearance:none;width:40px;height:40px;margin-top:-13px;border-radius:50%;background:#fff;border:5px solid var(--ink)}.regler input::-moz-range-thumb{width:32px;height:32px;border-radius:50%;background:#fff;border:5px solid var(--ink)}.regler input:focus-visible{outline:4px solid var(--ink);outline-offset:2px;border-radius:14px}
+#grHin{position:fixed;left:50%;bottom:calc(var(--b) + 6px);transform:translateX(-50%);z-index:80;background:var(--ink);color:#fff;border-radius:16px;padding:8px 18px;font-weight:700;text-align:center;max-width:80vw;pointer-events:none}#grHin:empty{display:none}
 @media(max-width:640px){#gwrap{grid-template-columns:minmax(0,1fr)}#gprev{max-width:300px;margin:auto;display:block}}
 /* Fahrt */
 #drive{position:fixed;inset:0;z-index:4;pointer-events:none}#drive button,#mini{pointer-events:auto}
@@ -96,16 +98,17 @@ h1{margin:0;line-height:1.05;color:#fff;-webkit-text-stroke:5px var(--ink);paint
     <button id="bGar"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 40l6-14h24l10 10 12 4v8H6z" fill="#2f8bff" stroke="#2a1f3d" stroke-width="4" stroke-linejoin="round"/><circle cx="26" cy="19" r="9" fill="#ff9f2e" stroke="#2a1f3d" stroke-width="4"/><circle cx="18" cy="48" r="8" fill="#2a1f3d"/><circle cx="46" cy="48" r="8" fill="#2a1f3d"/><circle cx="18" cy="48" r="3" fill="#fff"/><circle cx="46" cy="48" r="3" fill="#fff"/></svg>Garage</button>
   </div>
   <div class="stand"><span id="mO"></span><span id="mS"></span><span id="mM"></span></div>
-  <div class="quelle">Karte: © OpenStreetMap-Mitwirkende (ODbL), Overture Maps Foundation · Höhen: © offene Daten Österreichs – Digitales Geländemodell (DGM) Österreich, EU-DEM (Copernicus), Mapzen</div>
+  <div class="quelle">Karte: © OpenStreetMap-Mitwirkende (ODbL), Overture Maps Foundation · Höhen: © offene Daten Österreichs – Digitales Geländemodell (DGM) Österreich, EU-DEM (Copernicus), Mapzen · Oberflächen, Himmel und Bäume: Poly Haven (CC0)</div>
 </div>
 <div id="races" class="seite" hidden>
   <div class="kopf"><button data-menu aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="#2a1f3d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h1>Rennen</h1></div>
   <div class="tempo"><button>Gemütlich</button><button>Flott</button><button>Turbo</button></div>
   <div id="rl"></div>
 </div>
+<div id="grHin" role="status"></div>
 <div id="gar" class="seite" hidden>
   <div class="kopf"><button data-menu aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="#2a1f3d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h1>Garage</h1></div>
-  <div id="gwrap"><canvas id="gprev" width="540" height="400"></canvas><div><h2>Wer fährt?</h2><div class="reihe" id="gF"></div><h2>Farbe</h2><div class="reihe" id="gC"></div><h2>Auto</h2><div class="reihe" id="gK"></div><button id="gH" style="padding:8px 20px"></button></div></div>
+  <div id="gwrap"><canvas id="gprev" width="540" height="400"></canvas><div><h2>Wer fährt?</h2><div class="reihe" id="gF"></div><h2>Farbe</h2><div class="reihe" id="gC"></div><h2>Auto</h2><div class="reihe" id="gK"></div><button id="gH" style="padding:8px 20px;margin-bottom:16px"></button><div class="regler"><label>Grafik: <b></b></label><div><small>Einfach</small><input type="range" min="1" max="5" step="1" value="3" aria-label="Grafik"><small>Wie echt</small></div></div></div></div>
 </div>
 <div id="drive" hidden>
   <div id="zone"></div><div id="wheel" hidden><div id="knob"></div></div>
@@ -118,9 +121,9 @@ h1{margin:0;line-height:1.05;color:#fff;-webkit-text-stroke:5px var(--ink);paint
 </div>
 <div id="karte" hidden><div id="kb"><canvas id="kc"></canvas><div id="kp"></div></div><div class="kz"><div id="kw" hidden><span id="kn"></span><button id="kH">Hinfahren</button><button id="kB">Hinzaubern</button></div><button id="kZ">Zurück</button></div></div>
 <div id="zielbild" class="mitte" hidden><h1 id="zP"></h1><div id="zS"></div><p id="zT"></p><div class="kz"><button id="zW" class="gr">Nächstes Rennen</button><button id="zN">Nochmal</button><button id="zR">Alle Rennen</button></div></div>
-<div id="pausebild" class="mitte" hidden><h1>Pause</h1><div class="kz"><button id="pW" class="gr">Weiterfahren</button><button id="pR">Rennen</button><button data-menu>Startseite</button></div></div>
+<div id="pausebild" class="mitte" hidden><h1>Pause</h1><div class="kz"><button id="pW" class="gr">Weiterfahren</button><button id="pR">Rennen</button><button data-menu>Startseite</button></div><div class="regler"><label>Grafik: <b></b></label><div><small>Einfach</small><input type="range" min="1" max="5" step="1" value="3" aria-label="Grafik"><small>Wie echt</small></div></div></div>
 <script src="three.7b1c5d75b2.js"></script>
-<script src="welt.dcf2e0b281.js"></script>
+<script src="welt.5b2ea12ada.js"></script>
 <script src="stadt.js"></script>
 <script>
 const NAME=window.SPIELER;
@@ -130,6 +133,7 @@ function say0(t,mood){try{
   speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';if(VOICE)u.voice=VOICE;u.rate=.9;u.pitch=mood==='hype'?1.12:1.04;speechSynthesis.speak(u);
 }catch(e){}}
 </script>
+<script src="foto.js"></script>
 <script src="spiel.js"></script>
 <script src="../musik.js"></script>
 </body>
