@@ -1,5 +1,5 @@
 // Offline-Speicher für die Spiele. Die Version ändert sich bei jedem neuen Build automatisch.
-const CACHE = 'spiele-f95bfa6e7bba';
+const CACHE = 'spiele-39ff81375efa';
 const FILES = [
   "./",
   "./ballon-party/",
@@ -19,18 +19,25 @@ const FILES = [
   "./musik.js",
   "./name.js",
   "./stimme.js",
-  "./stimme/index.js"
+  "./stimme/index.js",
+  "./turbo-tour/",
+  "./turbo-tour/spiel.js",
+  "./turbo-tour/stadt.js"
 ];
 // Sprachclips: eigener Speicher, der bei Updates erhalten bleibt (Dateinamen ändern sich nie).
 const STIMME = 'stimme-th1';
 
+// Große Dateien (3D-Bibliothek, Stadtkarte): Prüfsumme im Namen, werden nur einmal geladen.
+const GROSS = ["./turbo-tour/three.7b1c5d75b2.js", "./turbo-tour/welt.3b29461abf.js"], GROSS_CACHE = 'gross-1';
+
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+  e.waitUntil(Promise.all([caches.open(CACHE).then(c => c.addAll(FILES)), caches.open(GROSS_CACHE).then(async c => { for (const f of GROSS) if (!await c.match(f)) await c.add(f); })]).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
     .then(keys => Promise.all(keys.filter(k => (k.startsWith('spiele-') && k !== CACHE) || (k.startsWith('stimme-') && k !== STIMME)).map(k => caches.delete(k))))
+    .then(() => caches.open(GROSS_CACHE)).then(async c => { const ok = new Set(GROSS.map(f => new URL(f, self.registration.scope).href)); for (const r of await c.keys()) if (!ok.has(r.url)) await c.delete(r); })
     .then(() => self.clients.claim()));
 });
 
@@ -44,6 +51,10 @@ self.addEventListener('fetch', e => {
       if (hit) return hit;
       const r = await fetch(req); if (r.ok) c.put(req, r.clone()); return r;
     }));
+    return;
+  }
+  if (GROSS.some(f => new URL(f, self.registration.scope).pathname === new URL(req.url).pathname)) {
+    e.respondWith(caches.open(GROSS_CACHE).then(async c => (await c.match(req)) || fetch(req).then(r => { if (r.ok) c.put(req, r.clone()); return r; })));
     return;
   }
   e.respondWith(caches.open(CACHE).then(async c => {

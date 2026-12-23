@@ -52,6 +52,12 @@ footer{text-align:center;padding:0 16px 30px;font-size:16px;color:var(--ink)}
 {
 const ink='#2a1f3d';
 const PICS={
+turbo:`<svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#8fd0f5"/><path d="M0 112 L38 58 L62 84 L104 30 L140 78 L176 44 L214 88 L252 52 L320 110 V200 H0Z" fill="#8c97a8"/><path d="M38 58 L52 73 L42 80 L30 70Z M104 30 L124 57 L110 66 L100 56 L88 60 L86 53Z M176 44 L195 66 L180 72 L166 60Z M252 52 L272 68 L256 74 L240 66Z" fill="#fff"/><path d="M0 108 Q80 88 160 106 T320 100 V200 H0Z" fill="#4c7a3c"/>
+<g stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"><path d="M14 74 h46 v66 H14Z" fill="#f0c98f"/><path d="M8 76 L37 54 L66 76Z" fill="#a5563f"/><path d="M66 88 h42 v48 H66Z" fill="#c6d6b2"/><path d="M61 90 L87 70 L113 90Z" fill="#a5563f"/><path d="M252 70 h54 v70 h-54Z" fill="#e9b8a4"/><path d="M246 72 L279 48 L312 72Z" fill="#a5563f"/></g>
+<g fill="#3d5a75">${[[22,86],[42,86],[22,110],[42,110],[74,98],[92,98],[262,84],[286,84],[262,110],[286,110]].map(([x,y])=>`<rect x="${x}" y="${y}" width="10" height="13"/>`).join('')}</g>
+<path d="M118 128 H206 L300 200 H20Z" fill="#5b5e68"/><path d="M162 132 v10 M162 150 v14 M162 174 v20" stroke="#fff" stroke-width="5"/>
+<g transform="translate(164 142)" stroke="${ink}" stroke-width="3" stroke-linejoin="round"><rect x="-54" y="14" width="24" height="36" rx="9" fill="${ink}"/><rect x="30" y="14" width="24" height="36" rx="9" fill="${ink}"/><path d="M-34 42 L-28 8 H28 L34 42Z" fill="#ee1f3c"/><circle cy="-14" r="26" fill="#ffb020"/><path d="M-26 -16 a26 26 0 0 1 52 0 q-26 -10 -52 0Z" fill="#2f8bff"/><ellipse cx="-9" cy="-8" rx="6" ry="7" fill="#fff"/><ellipse cx="9" cy="-8" rx="6" ry="7" fill="#fff"/><circle cx="-8" cy="-7" r="3" fill="${ink}"/><circle cx="10" cy="-7" r="3" fill="${ink}"/><path d="M-8 4 q8 7 16 0" fill="none" stroke-linecap="round"/><path d="M-42 40 H42 V50 H-42Z" fill="#ffd23f"/></g>
+<g fill="#ffd02e" stroke="${ink}" stroke-width="2.5"><circle cx="92" cy="166" r="9"/><circle cx="246" cy="168" r="9"/></g></svg>`,
 koerper:`<svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#ffe3ec"/><circle cx="60" cy="40" r="22" fill="#fff" opacity=".6"/><circle cx="270" cy="150" r="30" fill="#fff" opacity=".5"/>
 <defs><clipPath id="kL"><rect x="0" y="0" width="160" height="200"/></clipPath><clipPath id="kR"><rect x="160" y="0" width="160" height="200"/></clipPath></defs>
 <g stroke="${ink}" stroke-width="3" stroke-linejoin="round"><g clip-path="url(#kL)"><circle cx="160" cy="52" r="30" fill="#f6c9a3"/><path d="M128 88 Q160 80 192 88 L198 168 Q160 178 122 168Z" fill="#f6c9a3"/><path d="M128 92 L104 150 M192 92 L216 150" stroke="#f6c9a3" stroke-width="16" stroke-linecap="round"/>
@@ -81,6 +87,7 @@ ${[...Array(8)].map((_,i)=>`<rect x="${i*40}" y="160" width="40" height="40" fil
 <path d="M2 14 q8 8 16 0" stroke="${ink}" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="-14" cy="14" rx="6" ry="3.5" fill="#ff7f9e99"/><ellipse cx="32" cy="14" rx="6" ry="3.5" fill="#ff7f9e99"/></g></svg>`
 };
 const GAMES=[
+  {n:'Turbo-Tour',d:'Fahr mit dem Auto durch Völs und Innsbruck und gewinne die Rennen!',pic:'turbo',url:'turbo-tour/',tags:[['Neu','#2ec95c'],['Rennen','#ff3b4e'],['Freie Welt','#2f6bff']]},
   {n:'Körper-Entdecker',d:'Schau unter die Haut: Muskeln, Knochen, Organe, Blut und Nerven!',pic:'koerper',url:'koerper-entdecker/',tags:[['Entdecken','#e2502a'],['Lernen','#2f6bff']]},
   {n:'Kullos Kugelwelt',d:'Roll mit Kullo durch zwölf Welten mit Portalen und Schaltern!',pic:'kugel',url:'kugelwelt/',tags:[['Rätsel','#7a5bb5'],['48 Level','#ff8c1a'],['Schwer!','#e2502a']]},
   {n:'Flieger-Werkstatt',d:'Bau dein eigenes Flugzeug und gewinne das Rennen!',pic:'flieger',url:'flieger-werkstatt/',tags:[['Bauen','#ff8c1a'],['Rennen','#ff3b4e']]},
