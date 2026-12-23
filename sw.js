@@ -1,5 +1,5 @@
 // Offline-Speicher für die Spiele. Die Version ändert sich bei jedem neuen Build automatisch.
-const CACHE = 'spiele-e39da1450982';
+const CACHE = 'spiele-eb44867964f6';
 const FILES = [
   "./",
   "./ballon-party/",
@@ -29,7 +29,7 @@ const FILES = [
 const STIMME = 'stimme-th1';
 
 // Große Dateien (3D-Bibliothek, Stadtkarte): Prüfsumme im Namen, werden nur einmal geladen.
-const GROSS = ["./turbo-tour/three.7b1c5d75b2.js", "./turbo-tour/welt.321954d59a.js"], GROSS_CACHE = 'gross-1';
+const GROSS = ["./turbo-tour/three.7b1c5d75b2.js", "./turbo-tour/welt.f709210ada.js"], GROSS_CACHE = 'gross-1';
 // Fotos der hohen Grafikstufen: werden erst geladen, wenn jemand sie einschaltet, und bleiben dann gespeichert.
 const FOTOS = ["./turbo-tour/foto-3dd48f271c/asphalt-n.jpg", "./turbo-tour/foto-3dd48f271c/asphalt.jpg", "./turbo-tour/foto-3dd48f271c/fels-n.jpg", "./turbo-tour/foto-3dd48f271c/fels.jpg", "./turbo-tour/foto-3dd48f271c/fichte1.webp", "./turbo-tour/foto-3dd48f271c/fichte2.webp", "./turbo-tour/foto-3dd48f271c/gras-n.jpg", "./turbo-tour/foto-3dd48f271c/gras.jpg", "./turbo-tour/foto-3dd48f271c/halme.webp", "./turbo-tour/foto-3dd48f271c/himmel.jpg", "./turbo-tour/foto-3dd48f271c/laub1.webp", "./turbo-tour/foto-3dd48f271c/laub2.webp", "./turbo-tour/foto-3dd48f271c/platten-n.jpg", "./turbo-tour/foto-3dd48f271c/platten.jpg", "./turbo-tour/foto-3dd48f271c/putz.jpg", "./turbo-tour/foto-3dd48f271c/schotter.jpg", "./turbo-tour/foto-3dd48f271c/stein-n.jpg", "./turbo-tour/foto-3dd48f271c/stein.jpg", "./turbo-tour/foto-3dd48f271c/strauch.webp", "./turbo-tour/foto-3dd48f271c/ziegel-n.jpg", "./turbo-tour/foto-3dd48f271c/ziegel.jpg"], BLEIBT = [...GROSS, ...FOTOS];
 
