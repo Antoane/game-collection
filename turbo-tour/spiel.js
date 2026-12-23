@@ -65,7 +65,7 @@ const GRAFIK = [null, { n: 'Einfach', v: 520, s: 0, w: 105, g: 0, p: 1.5 }, { n:
 const STUFEN = [[1, 1, 1], [.85, 1, 1], [.72, .9, 1], [.6, .75, 0], [.5, .6, 0], [.42, .45, 0]]; 
 // Fotostufen: Auflösung, Sichtweite, Gras, Kantenglättung, Umgebungsschatten, Schatten alle n Bilder. mp: höchstens so viele Millionen Bildpunkte
 const FSTUFEN = [[1, 1, 1, 4, 1, 2], [.88, .94, .8, 4, 1, 2], [.8, .85, .6, 2, 1, 2], [.7, .75, .45, 2, 1, 3], [.6, .65, .3, 2, 0, 3], [.52, .5, 0, 2, 0, 4]], ST = () => GRAFIK[Q].foto ? FSTUFEN : STUFEN;
-let stufe = 0, zaeh = 0, Q = 3, bildNr = 0, ruhe = 0, grenze = 0, vorF = 0, takt = 0, lahm = 0;
+let stufe = 0, zaeh = 0, Q = 3, bildNr = 0, ruhe = 0, grenze = 0, vorF = 0, takt = 0, lahm = 0, hak = [0, 0]; // hak: die zwei längsten Hänger im Messfenster (Laden) zählen nicht
 R.toneMapping = T3.ACESFilmicToneMapping; R.toneMappingExposure = 1.05; R.shadowMap.enabled = true; R.shadowMap.type = T3.PCFSoftShadowMap;
 { const t = S.tex(256, 128, g => { const l = g.createLinearGradient(0, 0, 0, 128); [[0, '#3f82cc'], [.4, '#a9cfec'], [.5, '#eef6fb'], [.52, '#7f8a6a'], [1, '#55564f']].forEach(q => l.addColorStop(...q)); g.fillStyle = l; g.fillRect(0, 0, 256, 128); g.fillStyle = '#fff'; g.beginPath(); g.arc(170, 26, 9, 0, 7); g.fill(); }); t.mapping = T3.EquirectangularReflectionMapping; const q = new T3.PMREMGenerator(R); vmat.envMap = q.fromEquirectangular(t).texture; q.dispose(); t.dispose(); }
 S.setR(R); R.autoClear = false;
@@ -208,7 +208,7 @@ function startRennen(i) { leer(); const r = RENNEN[i]; r.p = r.p || S.route(r.w)
   for (let q = 0; q < 5; q++) { const a = neuKart(fs[q], (D.c + 1 + q) % 8, q % 4); Object.assign(a, { s: 38 - q * 5, o: q % 2 ? 1.6 : -1.6, oz: (q % 2 ? 1 : -1) * .5, ot: 3, it: 5 + q * 2, kraft: [.84, .97, 1.04][D.tempo] + q * .025 + i * .006, done: 0 }); const p = P[Math.floor(a.s / 2)]; a.h = Math.atan2(p.dx, p.dz); G.ai.push(a); gegner(a, 0); }
   const p = P[5], n = P[9]; setAt(G.k, p.x, p.z, Math.atan2(n.x - p.x, n.z - p.z), p.y + .3); G.k.s = 10; G.route.i = 5; torS.userData.set(P[22]); torZ.userData.set(P[P.length - 12]); G.count = 4.4; G.mode = 'race'; bereit(); $('rname').textContent = r.n; say(['Auf die Plätze!', 'Bereit für das Rennen?', 'Motoren an!'][i % 3]); }
 function startFrei(ort) { const o = S.orte[ort || 'voels'], n = S.N[o.k]; leer(); spieler(); G.mode = 'free'; aufStrasse(n.x, n.z); for (let i = 0; i < 6; i++) { const f = (D.f + 1 + i % 5) % 6, a = neuKart(f, (i * 3 + 1) % 8, i % 4); a.e = null; a.s = 0; G.cars.push(a); verkehr(a, .01); } G.count = 0; bereit(); }
-function bereit() { nahT = 0; const k = G.k; S.update(k.x, k.z, true); camH = k.h; camG = k.g; camS = 0; kamera(9); show('drive'); }
+function bereit() { nahT = 0; ruhe = 2; lahm = 0; const k = G.k; S.update(k.x, k.z, true); camH = k.h; camG = k.g; camS = 0; kamera(9); show('drive'); }
 function zurueck() { const k = G.k; G.off = 0; $('bBack').classList.remove('ruf'); if (G.mode === 'race' && G.route) { const p = G.route.p[G.route.i]; setAt(k, p.x, p.z, Math.atan2(p.dx, p.dz), p.y + .3); } else aufStrasse(k.x, k.z, k.h, k.g); k.inv = 2; TON.hop(); }
 function navi(id) { let r = S.road(G.k.x, G.k.z, 2, G.k.g) || S.road(G.k.x, G.k.z, 2); if (!r) r = S.road(G.k.x, G.k.z, 8); if (!r) return; const p = S.route([Math.hypot(S.N[r.e.a].x - G.k.x, S.N[r.e.a].z - G.k.z) < Math.hypot(S.N[r.e.b].x - G.k.x, S.N[r.e.b].z - G.k.z) ? r.e.a : r.e.b, id]); G.nav = id; G.route = p && p.length > 3 ? { p, i: 0, d: 0 } : null; if (G.route) verfolge(G.k, G.route); }
 function ziel() { const p = platz(), r = G.race, st = p === 1 ? 3 : p <= 3 ? 2 : 1; r.done = p; r.fin++; G.mode = 'ziel'; const b = r.i + '-' + D.tempo; D.best[b] = Math.max(D.best[b] || 0, st); D.coins += 5 * st; save(); TON.star();
@@ -246,13 +246,13 @@ let last = 0, pause = false, fN = 0, fT = 0, gutT = 0;
 function teil(n) { stufe = n; size(); ruhe = .7; gutT = 0; if (GRAFIK[Q].foto) { D.ts = D.ts || {}; D.ts[Q] = n; save(); } }
 function messen(f) { const n = ST().length - 1, foto = GRAFIK[Q].foto;
   if (vorF && takt < 2) { takt = f < vorF * 1.07 && Math.abs(f - 30) < 2 ? takt + 1 : 0; if (takt === 2) { grenze = Math.max(0, stufe - 2); teil(grenze); vorF = 0; return; } } vorF = 0; if (takt === 2 && f > 28) return; // Gerät zeigt selbst nur 30 Bilder (Stromsparmodus): Sparen bringt nichts
-  if (foto && f < 53 && f > 38 && ++lahm < 2) return; if (f > 53) lahm = 0;
+  if (foto && f < 53 && f > 18 && ++lahm < 2) return; if (f > 53) lahm = 0;
   if (f < (foto ? 53 : 42) && stufe < n) { lahm = 0; grenze = Math.max(grenze, stufe + 1); vorF = f; teil(Math.min(n, stufe + (f < 30 && foto ? 2 : 1))); }
   else if (f < 30 && foto && ++zaeh > 2) { zaeh = 0; grafik(Q - 1).then(() => hinweis('Das hat geruckelt. Die Grafik ist jetzt eine Stufe niedriger.')); }
   else if (f > 57 && stufe > grenze && ++gutT > 8) teil(stufe - 1); }
 function frame(now) { requestAnimationFrame(frame); const raw = (now - last) / 1000; last = now; if (window.TT.hand) return; const dt = Math.min(.05, Math.max(.001, raw)); if (!pause) step(dt); bild(dt); if (wacheT > 0 && (wacheT -= dt) <= 0) try { localStorage.removeItem(WACHE); } catch (e) { }
   // Bildqualität passt sich dem Gerät an
-  if ((G.mode === 'race' || G.mode === 'free') && !pause && raw < .5) { fN++; fT += raw; if (ruhe > 0) { ruhe -= raw; fN = fT = 0; } else if (fT > (GRAFIK[Q].foto ? 1.5 : 2.5)) { const f = fN / fT; fN = fT = 0; messen(f); } } }
+  if ((G.mode === 'race' || G.mode === 'free') && !pause && raw < .5) { fN++; fT += raw; if (raw > .08) { if (raw > hak[0]) hak = [raw, hak[0]]; else if (raw > hak[1]) hak[1] = raw; } if (ruhe > 0) { ruhe -= raw; fN = fT = 0; hak = [0, 0]; } else if (fT > (GRAFIK[Q].foto ? 1.5 : 2.5)) { const w = hak.filter(v => v), f = (fN - w.length) / Math.max(.01, fT - w[0] - w[1] || fT - (w[0] || 0)); fN = fT = 0; hak = [0, 0]; messen(f); } } }
 // Stufe wählen. Hohe Stufen laden erst die Fotos; stürzt das Gerät dabei ab, startet das Spiel eine Stufe niedriger.
 const WACHE = 'turbotour-grafik'; let grafikNr = 0, wacheT = 0;
 async function grafik(n, still) { n = clamp(Math.round(n) || 3, 1, 5); const nr = ++grafikNr, q = GRAFIK[n]; D.q = n; save(); grafikText();

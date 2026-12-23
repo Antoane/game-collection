@@ -1,5 +1,5 @@
 // Offline-Speicher für die Spiele. Die Version ändert sich bei jedem neuen Build automatisch.
-const CACHE = 'spiele-35882e79e1d3';
+const CACHE = 'spiele-e39da1450982';
 const FILES = [
   "./",
   "./ballon-party/",
