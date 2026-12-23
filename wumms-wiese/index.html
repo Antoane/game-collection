@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Wumms-Wiese</title>
+<link rel="stylesheet" href="../fonts/fredoka.css">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/icon-180.png">
+<link rel="icon" type="image/png" href="../icons/icon-192.png">
+<meta name="theme-color" content="#7fd0ff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Wumms-Wiese">
+<script src="../name.js"></script>
+<script src="../stimme/index.js"></script>
+<script src="../stimme.js"></script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('../sw.js'))</script>
+<style>
+:root{color-scheme:light;--ink:#2b2140;--sun:#ffd23f;--rot:#ff4660;--blau:#2f7bff;--gruen:#25bd57;--o:env(safe-area-inset-top,0px);--u:env(safe-area-inset-bottom,0px);--l:env(safe-area-inset-left,0px);--re:env(safe-area-inset-right,0px)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+html,body{height:100%;margin:0}
+body{font:18px/1.3 Fredoka,"Comic Sans MS",system-ui,sans-serif;font-weight:500;color:var(--ink);overflow:hidden;background:#4fb6f5;touch-action:none;overscroll-behavior:none}
+[hidden]{display:none!important}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button{font:inherit;font-weight:700;border:3px solid var(--ink);border-radius:22px;cursor:pointer;min-height:48px;color:#fff;background:var(--rot);box-shadow:0 5px 0 var(--ink);padding:8px 22px;font-size:21px;touch-action:manipulation}
+button:active,button.an{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+.seite{position:fixed;inset:0;z-index:20;overflow:auto;touch-action:pan-y;padding:calc(16px + var(--o)) calc(18px + var(--re)) calc(20px + var(--u)) calc(18px + var(--l))}
+h1,h2{margin:0;line-height:1.05}
+.titel{color:#fff;-webkit-text-stroke:9px var(--ink);paint-order:stroke fill;text-shadow:0 7px 0 var(--ink)}
+/* Start */
+#start{display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;background:linear-gradient(#0000 55%,#1b123055)}
+#start h1{font-size:clamp(52px,12vw,124px);margin-top:4vh;transform:rotate(-2.5deg)}
+#start h1 span{display:inline-block}#start h1 span:last-child{color:var(--sun);transform:rotate(3deg)}
+#start p{margin:14px 0 0;font-size:clamp(18px,2.6vw,25px);font-weight:700;color:#fff;-webkit-text-stroke:5px var(--ink);paint-order:stroke fill}
+.wahl{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-bottom:3vh}
+.wahl button{font-size:clamp(22px,3vw,30px);padding:14px 30px;border-radius:30px}
+.g{background:var(--gruen)}.b{background:var(--blau)}.w{background:#fff;color:var(--ink)}.s{background:var(--sun);color:var(--ink)}
+/* Abenteuer und Aufbau */
+#reise,#bau{background:linear-gradient(#66c4f7,#c9efff)}
+.kopf{display:flex;align-items:center;gap:14px;max-width:1120px;margin:0 auto 14px}
+.kopf h2{font-size:clamp(30px,5vw,46px);flex:1;color:#fff;-webkit-text-stroke:7px var(--ink);paint-order:stroke fill}
+.zur{width:54px;height:54px;padding:0;border-radius:50%;flex:none;display:grid;place-items:center}
+.zur svg{width:28px}
+#inseln{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,164px),1fr));gap:14px}
+.insel{padding:0;overflow:hidden;background:#fff;color:var(--ink);border-radius:24px;text-align:left;display:flex;flex-direction:column;font-size:17px}
+.insel canvas{width:100%;aspect-ratio:16/10;display:block;border-bottom:3px solid var(--ink)}
+.insel span{padding:6px 12px 9px;display:flex;align-items:center;justify-content:space-between;gap:6px;white-space:nowrap}
+.insel.zu{filter:grayscale(1) brightness(.82);opacity:.75}
+.insel.neu{animation:hops 1.3s infinite}
+@keyframes hops{50%{transform:translateY(-6px)}}
+.st{color:#ffb000;letter-spacing:1px;font-size:20px;line-height:1}.st i{color:#cfd2dd;font-style:normal}
+.tafel{max-width:1120px;margin:0 auto 14px;background:#fff;border:3px solid var(--ink);border-radius:26px;box-shadow:0 5px 0 var(--ink);padding:12px 16px}
+.tafel h3{margin:0 0 8px;font-size:20px}
+.reihe{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ding{width:74px;height:74px;padding:2px;border-radius:20px;background:#eaf6ff;box-shadow:0 3px 0 var(--ink);display:grid;place-items:center;color:var(--ink);font-size:15px;line-height:1.05;flex:none}
+.ding canvas{width:64px;height:64px}
+.ding.an{background:var(--sun);transform:none;box-shadow:0 0 0 3px var(--ink)}
+.ding.text{width:auto;min-width:58px;height:52px;padding:4px 11px;font-size:17px}
+.teamzeile{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;align-items:center;padding:7px 0;border-top:2px dashed #d7dce8}
+.teamzeile:first-of-type{border-top:0}
+.teamzeile .reihe{gap:8px}.teamzeile .ding.gross{width:88px;height:88px}.teamzeile .gross canvas{width:78px;height:78px}
+.zwei{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px}.zwei .tafel{margin:0 0 14px}
+.los{display:block;margin:4px auto 0;font-size:32px;padding:14px 60px;border-radius:34px}
+.tb{width:104px;height:70px;border-radius:18px;padding:0;overflow:hidden}.tb canvas{width:100%;height:100%}
+@media(max-width:760px){.zwei{grid-template-columns:minmax(0,1fr)}}
+/* Spielanzeige */
+#hud{position:fixed;inset:0;z-index:10;pointer-events:none}
+#hud button{pointer-events:auto;touch-action:none}
+#teams{position:absolute;left:calc(14px + var(--l));top:calc(16px + var(--o));display:grid;gap:17px;width:min(27vw,230px)}
+.leiste{display:flex;align-items:center;gap:6px}.leiste canvas{width:36px;height:36px;margin:-8px 0;flex:none}
+.leiste div{flex:1;height:17px;border:2.5px solid var(--ink);border-radius:10px;background:#fff9;overflow:hidden}.leiste i{display:block;height:100%;transition:width .5s}
+.leiste.dran div{box-shadow:0 0 0 3px var(--sun)}
+#mitte{position:absolute;left:50%;top:calc(10px + var(--o));transform:translateX(-50%);display:flex;gap:10px;align-items:center}
+#uhr{min-width:62px;height:52px;border-radius:26px;background:#fff;border:3px solid var(--ink);font-size:28px;font-weight:700;display:grid;place-items:center;padding:0 12px}
+#uhr.knapp{background:var(--rot);color:#fff;animation:hops .5s infinite}
+#wind{height:40px;width:150px;border-radius:20px;background:#fff;border:3px solid var(--ink);position:relative;overflow:hidden}
+#wind canvas{position:absolute;inset:0;width:100%;height:100%}
+#rechts{position:absolute;right:calc(12px + var(--re));top:calc(12px + var(--o));display:grid;gap:10px}
+.rund{width:54px;height:54px;border-radius:50%;padding:0;display:grid;place-items:center;background:#fff}
+.rund svg{width:30px;height:30px}
+#musikBtn{border:3px solid var(--ink)!important;box-shadow:0 4px 0 var(--ink)!important;width:54px!important;height:54px!important;right:calc(12px + var(--re))!important}
+body.spielt #musikBtn{bottom:auto!important;top:calc(76px + var(--o))}
+#gehen{position:absolute;left:calc(16px + var(--l));bottom:calc(16px + var(--u));display:grid;grid-template-columns:repeat(2,88px);gap:12px}
+#gehen button,#tun button{padding:0;display:grid;place-items:center;background:#fff;opacity:.94}
+#gehen button{height:88px;border-radius:28px}#gehen svg{width:46px}
+#tun{position:absolute;right:calc(16px + var(--re));bottom:calc(16px + var(--u));display:flex;gap:12px;align-items:flex-end}
+#tun button{width:78px;height:78px;border-radius:26px}#tun svg{width:44px}
+#tun #waffe{width:104px;height:104px;border-radius:32px;background:var(--sun);position:relative}#waffe canvas{width:86px;height:86px}
+#zuender{position:relative;font-size:32px;color:var(--ink)}
+#los{position:absolute;left:50%;bottom:calc(20px + var(--u));transform:translateX(-50%);font-size:32px;padding:12px 40px;background:var(--gruen);border-radius:34px}
+#los:active{transform:translate(-50%,4px)}
+#tipp{position:absolute;left:50%;bottom:calc(138px + var(--u));transform:translateX(-50%);background:#2b2140e8;color:#fff;border-radius:24px;padding:9px 20px;font-size:20px;max-width:min(80vw,560px);text-align:center;width:max-content}
+#ansage{position:absolute;left:50%;top:26%;transform:translate(-50%,-50%);font-size:clamp(34px,6.4vw,68px);font-weight:700;color:#fff;-webkit-text-stroke:9px var(--ink);paint-order:stroke fill;text-align:center;line-height:1.05;width:min(92vw,1000px);animation:rein .35s}
+@keyframes rein{0%{transform:translate(-50%,-50%) scale(.3) rotate(-7deg);opacity:0}70%{transform:translate(-50%,-50%) scale(1.12)}}
+#schnellBtn{position:absolute;right:calc(16px + var(--re));bottom:calc(16px + var(--u));background:#fff;color:var(--ink)}
+/* Waffenkiste */
+#kiste{position:fixed;inset:auto 0 0 0;z-index:30;background:#fff6dd;border-top:4px solid var(--ink);border-radius:30px 30px 0 0;padding:14px calc(18px + var(--re)) calc(16px + var(--u)) calc(18px + var(--l));max-height:78vh;overflow:auto;touch-action:pan-y;animation:hoch .2s}
+@keyframes hoch{0%{transform:translateY(60%)}}
+#kiste .kopf{margin-bottom:8px}#kiste h2{font-size:26px;color:var(--ink);-webkit-text-stroke:0}
+#waffen{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;max-width:1120px;margin:auto}
+.wf{padding:4px 4px 7px;background:#fff;color:var(--ink);font-size:14px;line-height:1.1;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;position:relative;box-shadow:0 4px 0 var(--ink);min-height:112px}
+.wf canvas{width:66px;height:66px}.wf.leer{opacity:.35}.wf.an{background:var(--sun);transform:none}
+.wf b{position:absolute;right:6px;top:4px;background:var(--ink);color:#fff;border-radius:12px;min-width:26px;padding:1px 7px;font-size:15px}
+.wf.wz{background:#e2f4ff}
+/* Ende, Pause, Laden */
+.mitte{display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:16px;text-align:center;background:#2b2140a8}
+.mitte h2{font-size:clamp(44px,9vw,88px)}
+#sterne{font-size:82px;line-height:1;color:var(--sun);-webkit-text-stroke:7px var(--ink);paint-order:stroke fill}#sterne i{color:#8d8aa3;font-style:normal}
+#endetext{font-size:24px;color:#fff;font-weight:700;margin:0;min-height:1.3em}
+#endebild{width:min(90vw,520px);height:auto}#tipp.weg{visibility:hidden}
+#laden{z-index:40;background:#66c4f7;color:#fff}#laden div{width:min(70vw,420px);height:26px;border:4px solid var(--ink);border-radius:16px;background:#fff;overflow:hidden}#laden i{display:block;height:100%;width:0;background:var(--gruen)}
+@media(max-height:520px){.mitte{gap:6px}.mitte h2{font-size:44px}#sterne{font-size:48px}#endebild{width:260px}#endetext{font-size:18px;min-height:0}.wahl button{padding:8px 24px}.wahl{margin-bottom:0}#gehen{grid-template-columns:repeat(2,70px)}#gehen button{height:66px}#tun button{width:64px;height:64px}#tun #waffe{width:80px;height:80px}#waffe canvas{width:66px;height:66px}#tipp{bottom:calc(96px + var(--u));font-size:16px}#start h1{margin-top:0;font-size:clamp(44px,17vh,90px)}#teams{gap:13px}#uhr{height:42px;font-size:22px}}
+@media(max-width:620px){#start{padding-bottom:calc(84px + var(--u))}#gehen{grid-template-columns:repeat(2,62px);gap:8px;left:10px}#gehen button{height:66px}#tun{gap:8px;right:10px}#tun button{width:58px;height:62px;border-radius:20px}#tun #waffe{width:76px;height:76px}#waffe canvas{width:62px;height:62px}#wind{width:96px}#teams{width:26vw}#mitte{gap:6px}#los{bottom:calc(112px + var(--u))}#tipp{bottom:calc(184px + var(--u));font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<style>.alleSpiele{position:fixed;left:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:60;width:52px;height:52px;border-radius:50%;background:#fff;box-shadow:0 4px 0 #0003;display:flex;align-items:center;justify-content:center}.alleSpiele:active{transform:translateY(3px);box-shadow:0 1px 0 #0003}.alleSpiele svg{width:30px;height:30px}.alleSpiele.oben{position:absolute;top:max(14px,env(safe-area-inset-top));bottom:auto}</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud" hidden>
+  <div id="teams"></div>
+  <div id="mitte"><div id="uhr">45</div><div id="wind" role="img" aria-label="Wind"><canvas width="300" height="80"></canvas></div></div>
+  <div id="rechts"><button class="rund" id="pauseBtn" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M7 4v16M17 4v16" stroke="#2b2140" stroke-width="5" stroke-linecap="round"/></svg></button></div>
+  <div id="gehen"><button id="hochB" aria-label="Seil kürzer" hidden><svg viewBox="0 0 24 24"><path d="M12 4 20 15H4Z" fill="#25bd57" stroke="#2b2140" stroke-width="2" stroke-linejoin="round"/></svg></button><button id="runterB" aria-label="Seil länger" hidden><svg viewBox="0 0 24 24"><path d="M12 20 4 9h16Z" fill="#25bd57" stroke="#2b2140" stroke-width="2" stroke-linejoin="round"/></svg></button><button id="linksB" aria-label="Nach links"><svg viewBox="0 0 24 24"><path d="M4 12 15 4v16Z" fill="#2f7bff" stroke="#2b2140" stroke-width="2" stroke-linejoin="round"/></svg></button><button id="rechtsB" aria-label="Nach rechts"><svg viewBox="0 0 24 24"><path d="M20 12 9 4v16Z" fill="#2f7bff" stroke="#2b2140" stroke-width="2" stroke-linejoin="round"/></svg></button></div>
+  <div id="tun"><button id="zuender" aria-label="Zünder in Sekunden" hidden>3</button><button id="saltoB" aria-label="Hoher Sprung"><svg viewBox="0 0 24 24"><path d="M12 21V9M6 12l6-7 6 7" fill="none" stroke="#a14bff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="sprungB" aria-label="Springen"><svg viewBox="0 0 24 24"><path d="M3 20C5 8 13 5 18 13M19 6v8h-8" fill="none" stroke="#25bd57" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="waffe" aria-label="Waffe aussuchen"><canvas width="172" height="172"></canvas></button></div>
+  <button id="los" hidden>Los!</button><button id="schnellBtn" hidden>Schneller</button>
+  <div id="tipp" hidden></div><div id="ansage" hidden></div>
+</div>
+<div id="kiste" hidden><div class="kopf"><h2>Such dir etwas aus!</h2><button class="zur w" id="kisteZu" aria-label="Schließen"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" stroke="#2b2140" stroke-width="4" stroke-linecap="round"/></svg></button></div><div id="waffen"></div></div>
+<div id="start" class="seite"><a class="alleSpiele" href="../" aria-label="Alle Spiele"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5" fill="none" stroke="#2a1f3d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v9.5h13V10" fill="#ffd23f" stroke="#2a1f3d" stroke-width="2.2" stroke-linejoin="round"/><rect x="10" y="13.5" width="4" height="6" rx="1" fill="#ff4f6d" stroke="#2a1f3d" stroke-width="1.8"/></svg></a><div><h1 class="titel"><span>Wumms-</span><span>Wiese</span></h1><p>Bereit für einen Riesenwumms, <span data-name></span>?</p></div><div class="wahl"><button id="zuReise" class="g">Abenteuer</button><button id="zuFrei" class="b">Freies Spiel</button><button id="zuZweit" class="s">Zu zweit</button></div></div>
+<div id="reise" class="seite" hidden><div class="kopf"><button class="zur w" data-zur aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 4 6 12l9 8" fill="none" stroke="#2b2140" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>Abenteuer</h2></div><div class="tafel"><h3>Mein Team</h3><div class="reihe" id="meineArt"></div><div class="reihe" id="meineHuete" style="margin-top:10px"></div></div><div id="inseln"></div></div>
+<div id="bau" class="seite" hidden><div class="kopf"><button class="zur w" data-zur aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 4 6 12l9 8" fill="none" stroke="#2b2140" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>Freies Spiel</h2></div><div class="zwei"><div class="tafel" id="teamBau"></div><div><div class="tafel"><h3>Insel</h3><div class="reihe" id="themaBau"></div></div><div class="tafel"><h3>Tiere pro Team</h3><div class="reihe" id="zahlBau"></div></div><div class="tafel"><h3>Zielhilfe</h3><div class="reihe" id="hilfeBau"></div></div></div></div><button id="freiLos" class="los g">Los geht’s!</button></div>
+<div id="pause" class="seite mitte" hidden><h2 class="titel">Pause</h2><div class="wahl"><button id="weiter" class="g">Weiter</button><button id="nochmal" class="s">Von vorne</button><button id="aufhoeren" class="w">Aufhören</button></div></div>
+<div id="ende" class="seite mitte" hidden><h2 class="titel" id="endeh"></h2><div id="sterne"></div><canvas id="endebild" width="1040" height="300"></canvas><p id="endetext"></p><div class="wahl"><button id="naechste" class="g">Weiter</button><button id="endeNochmal" class="s">Nochmal</button><button id="endeMenu" class="w">Zum Menü</button></div></div>
+<div id="laden" class="seite mitte" hidden><h2 class="titel">Die Insel wächst …</h2><div><i></i></div></div>
+<script src="physik.js"></script><script src="tiere.js"></script><script src="kampf.js"></script><script src="bild.js"></script>
+<script>
+const NAME=window.SPIELER;
+const HYPE=['Juhuu!','Wow!','Hurra!','Spitze!','Yippie!','Super!'];
+let VOICE=null;
+function pickVoice(){try{const vs=speechSynthesis.getVoices().filter(v=>/^de/i.test(v.lang));
+  for(const r of[/premium|erweitert|enhanced|natural|neural/i,/google/i,/anna|petra|helena|marlene|katja|vicki/i]){const v=vs.find(v=>r.test(v.name));if(v)return v}
+  return vs[0]||null}catch(e){return null}}
+try{VOICE=pickVoice();speechSynthesis.addEventListener('voiceschanged',()=>VOICE=pickVoice())}catch(e){}
+function say(t,mood){if(window.STIMME_SAY&&STIMME_SAY(t,mood,typeof HYPE!=='undefined'?HYPE:null,()=>say0(t,mood)))return;say0(t,mood)}
+function say0(t,mood){try{
+  if(mood==='hype'&&Math.random()<.4)t=HYPE[Math.floor(Math.random()*HYPE.length)]+' '+t;
+  const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';if(VOICE)u.voice=VOICE;
+  u.pitch=mood==='hype'?1.5:1.25;u.rate=.9;u.volume=1;
+  speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+</script>
+<script src="spiel.js"></script>
+<script src="../musik.js"></script>
+</body>
+</html>

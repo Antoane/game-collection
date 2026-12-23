@@ -1,5 +1,5 @@
 // Offline-Speicher für die Spiele. Die Version ändert sich bei jedem neuen Build automatisch.
-const CACHE = 'spiele-eb44867964f6';
+const CACHE = 'spiele-a2569961346f';
 const FILES = [
   "./",
   "./ballon-party/",
@@ -23,7 +23,13 @@ const FILES = [
   "./turbo-tour/",
   "./turbo-tour/foto.js",
   "./turbo-tour/spiel.js",
-  "./turbo-tour/stadt.js"
+  "./turbo-tour/stadt.js",
+  "./wumms-wiese/",
+  "./wumms-wiese/bild.js",
+  "./wumms-wiese/kampf.js",
+  "./wumms-wiese/physik.js",
+  "./wumms-wiese/spiel.js",
+  "./wumms-wiese/tiere.js"
 ];
 // Sprachclips: eigener Speicher, der bei Updates erhalten bleibt (Dateinamen ändern sich nie).
 const STIMME = 'stimme-th1';
