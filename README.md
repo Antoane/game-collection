@@ -20,4 +20,6 @@ Die Sprachausgabe nutzt vorab erzeugte Sprachclips mit der freien Stimme „Thor
 Die Stadt in „Turbo-Tour“ entsteht aus offenen Kartendaten: © [OpenStreetMap-Mitwirkende](https://www.openstreetmap.org/copyright)
 und [Overture Maps Foundation](https://overturemaps.org), einzelne Gebäude aus Microsoft ML Buildings, Lizenz
 [ODbL](https://opendatacommons.org/licenses/odbl/). Die daraus erzeugte Datei `turbo-tour/welt.*.js` steht ebenfalls unter der ODbL.
+Höhen: © offene Daten Österreichs – Digitales Geländemodell (DGM) Österreich; Europe terrain data produced using Copernicus data and
+information funded by the European Union – EU-DEM layers; bereitgestellt als [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/).
 3D-Darstellung: [three.js](https://threejs.org) (MIT).
