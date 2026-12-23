@@ -1,5 +1,5 @@
 // Offline-Speicher für die Spiele. Die Version ändert sich bei jedem neuen Build automatisch.
-const CACHE = 'spiele-b7ad9e8c2c51';
+const CACHE = 'spiele-31b916cbdab0';
 const FILES = [
   "./",
   "./ballon-party/",
@@ -28,7 +28,7 @@ const FILES = [
 const STIMME = 'stimme-th1';
 
 // Große Dateien (3D-Bibliothek, Stadtkarte): Prüfsumme im Namen, werden nur einmal geladen.
-const GROSS = ["./turbo-tour/three.7b1c5d75b2.js", "./turbo-tour/welt.cbbacee78f.js"], GROSS_CACHE = 'gross-1';
+const GROSS = ["./turbo-tour/three.7b1c5d75b2.js", "./turbo-tour/welt.dcf2e0b281.js"], GROSS_CACHE = 'gross-1';
 
 self.addEventListener('install', e => {
   e.waitUntil(Promise.all([caches.open(CACHE).then(c => c.addAll(FILES)), caches.open(GROSS_CACHE).then(async c => { for (const f of GROSS) if (!await c.match(f)) await c.add(f); })]).then(() => self.skipWaiting()));
