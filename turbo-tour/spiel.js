@@ -61,12 +61,15 @@ const R = new T3.WebGLRenderer({ canvas: $('c'), antialias: true, powerPreferenc
 // Grafikstufen (Regler). Ruckelt es, senkt die Automatik Auflösung und Sichtweite, bis Stufe 3 zuletzt auch Schatten und Gras;
 // reicht das bei den Fotostufen nicht, geht es eine Stufe hinunter.
 // sicht, schatten, schattenweite, gras, foto, umgebungsschatten, kantenglättung
-const GRAFIK = [null, { n: 'Einfach', v: 520, s: 0, w: 105, g: 0, p: 1.5 }, { n: 'Mittel', v: 720, s: 1024, w: 90, g: 0, p: 1.75 }, { n: 'Schön', v: 950, s: 2048, w: 105, g: 34, p: 2 }, { n: 'Sehr schön', v: 1050, s: 2048, w: 110, g: 60, p: 1.6, foto: 1, ao: 0, ms: 4 }, { n: 'Wie echt', v: 1350, s: 4096, w: 150, g: 120, p: 2, foto: 1, ao: 1, ms: 4 }];
-const STUFEN = [[1, 1, 1], [.85, 1, 1], [.72, .9, 1], [.6, .75, 0], [.5, .6, 0], [.42, .45, 0]]; let stufe = 0, zaeh = 0, Q = 3;
+const GRAFIK = [null, { n: 'Einfach', v: 520, s: 0, w: 105, g: 0, p: 1.5 }, { n: 'Mittel', v: 720, s: 1024, w: 90, g: 0, p: 1.75 }, { n: 'Schön', v: 950, s: 2048, w: 105, g: 34, p: 2 }, { n: 'Sehr schön', v: 1000, s: 2048, w: 105, g: 45, p: 1.6, mp: 1.7, foto: 1, ao: 0, ms: 4 }, { n: 'Wie echt', v: 1200, s: 3072, w: 125, g: 80, p: 2, mp: 2.2, foto: 1, ao: 1, ms: 4 }];
+const STUFEN = [[1, 1, 1], [.85, 1, 1], [.72, .9, 1], [.6, .75, 0], [.5, .6, 0], [.42, .45, 0]]; 
+// Fotostufen: Auflösung, Sichtweite, Gras, Kantenglättung, Umgebungsschatten, Schatten alle n Bilder. mp: höchstens so viele Millionen Bildpunkte
+const FSTUFEN = [[1, 1, 1, 4, 1, 2], [.88, .94, .8, 4, 1, 2], [.8, .85, .6, 2, 1, 2], [.7, .75, .45, 2, 1, 3], [.6, .65, .3, 2, 0, 3], [.52, .5, 0, 2, 0, 4]], ST = () => GRAFIK[Q].foto ? FSTUFEN : STUFEN;
+let stufe = 0, zaeh = 0, Q = 3, bildNr = 0, ruhe = 0, grenze = 0, vorF = 0, takt = 0, lahm = 0;
 R.toneMapping = T3.ACESFilmicToneMapping; R.toneMappingExposure = 1.05; R.shadowMap.enabled = true; R.shadowMap.type = T3.PCFSoftShadowMap;
 { const t = S.tex(256, 128, g => { const l = g.createLinearGradient(0, 0, 0, 128); [[0, '#3f82cc'], [.4, '#a9cfec'], [.5, '#eef6fb'], [.52, '#7f8a6a'], [1, '#55564f']].forEach(q => l.addColorStop(...q)); g.fillStyle = l; g.fillRect(0, 0, 256, 128); g.fillStyle = '#fff'; g.beginPath(); g.arc(170, 26, 9, 0, 7); g.fill(); }); t.mapping = T3.EquirectangularReflectionMapping; const q = new T3.PMREMGenerator(R); vmat.envMap = q.fromEquirectangular(t).texture; q.dispose(); t.dispose(); }
 S.setR(R); R.autoClear = false;
-function size() { const w = innerWidth, h = innerHeight, q = GRAFIK[Q], a = STUFEN[stufe]; R.setPixelRatio(Math.max(.6, Math.min(devicePixelRatio || 1, q.p) * a[0])); R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); S.setView(q.v * a[1]); const an = q.foto || a[2]; S.setSchatten(an ? q.s : 0, q.w, an ? q.g : 0); }
+function size() { const w = innerWidth, h = innerHeight, q = GRAFIK[Q], a = ST()[stufe]; R.setPixelRatio(Math.max(.6, Math.min(devicePixelRatio || 1, q.p, q.mp ? Math.sqrt(q.mp * 1e6 / (w * h)) : 9) * a[0])); R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); S.setView(q.v * a[1]); const an = q.foto || a[2]; S.setSchatten(an ? q.s : 0, q.w, q.foto ? Math.round(q.g * a[2]) : an ? q.g : 0); bildNr = 0; }
 addEventListener('resize', size); size();
 
 // ---- Sammelsachen auf den Straßen: fest verteilt, je Straßenstück gleich ----
@@ -144,7 +147,7 @@ function fahren(k, dt, st, drift, back) {
   let g = S.trag(k.x, k.z, k.g + k.y); if (k.auf && (k.y < 1.3 && k.g - g > 1.5 || g - k.g - k.y > 1.3)) { const e = k.auf, dx = e.bx - e.ax, dz = e.bz - e.az, t = clamp(((k.x - e.ax) * dx + (k.z - e.az) * dz) / (dx * dx + dz * dz || 1e-6), 0, 1), px = e.ax + dx * t, pz = e.az + dz * t, nx = k.x - px, nz = k.z - pz, d = Math.hypot(nx, nz) || 1, w = Math.max(.5, e.h + (e.e.geh || 0) - .9); if (d > w) { k.x = px + nx / d * w; k.z = pz + nz / d * w; } g = S.trag(k.x, k.z, k.g + k.y); if (k.g - g > 1.5 || g - k.g - k.y > 1.3) { k.x = ox; k.z = oz; g = S.trag(ox, oz, k.g + k.y); } const l = Math.hypot(dx, dz) || 1, q = Math.sign(Math.sin(mh) * dx + Math.cos(mh) * dz) || 1; k.h += wrap(Math.atan2(dx / l * q - nx / d * .15, dz / l * q - nz / d * .15) - k.h) * Math.min(1, dt * 5); k.v *= 1 - Math.min(.5, dt * 1.2); if (G.t - (G.gel || 0) > .4 && k.v > 9) { G.gel = G.t; TON.wand(); } }
   k.auf = S.auf.s; k.art = S.auf.art; const hoch = k.g + k.y, gv = (g - k.g) / dt; if (k.y > 0) { k.y = Math.max(0, hoch - g); if (k.y === 0) k.vy = 0; } else if (k.g - g > .32 + k.v * dt * .5) { k.y = k.g - g; k.vy = Math.min(0, k.gv); } else if (k.gv > 2.6 && gv < -.9 && k.v > 19) { k.y = Math.max(.02, hoch - g); k.vy = Math.min(5.5, k.gv - Math.min(0, gv) * .5); k.gv = 0; } k.gv = k.y > 0 ? 0 : lerp(k.gv, clamp(gv, -14, 14), Math.min(1, dt * 14)); k.g = g;
   { const s = Math.sin(k.h), c = Math.cos(k.h), v = S.trag(k.x + s * 2.2, k.z + c * 2.2, g + .4) - S.trag(k.x - s * 2.2, k.z - c * 2.2, g + .4); k.sl = lerp(k.sl, clamp(v / 4.4, -.9, .9), Math.min(1, dt * 9)); if (k.y <= 0 && Math.abs(k.sl) > .3 && !on) k.v -= k.sl * 9 * dt; }
-  k.x = clamp(k.x, S.X0 + 25, S.X1 - 25); k.z = clamp(k.z, S.Z0 + 25, S.Z1 - 25);
+  k.x = clamp(k.x, S.X0 + 9, S.X1 - 9); k.z = clamp(k.z, S.Z0 + 9, S.Z1 - 9);
   for (const q of ['boost', 'spin', 'shield', 'mag', 'inv']) if (k[q] > 0) k[q] -= dt;
 }
 // Lenkhilfe: folgt der Straße oder der Strecke, wenn der Finger nicht viel tut
@@ -239,14 +242,22 @@ function hud(dt) { if (msgT > 0 && (msgT -= dt) <= 0) $('msg').hidden = true; if
 let mot = null; function motor() { if (!A || A.state !== 'running') return; if (!mot) { mot = { o: A.createOscillator(), g: A.createGain(), f: A.createBiquadFilter() }; mot.o.type = 'sawtooth'; mot.f.type = 'lowpass'; mot.f.frequency.value = 320; mot.g.gain.value = 0; mot.o.connect(mot.f); mot.f.connect(mot.g); mot.g.connect(A.destination); mot.o.start(); } const on = (G.mode === 'race' || G.mode === 'free') && !document.hidden && !pause, v = G.k ? Math.abs(G.k.v) : 0; mot.o.frequency.setTargetAtTime(48 + v * 3.2 + (G.k && G.k.boost > 0 ? 30 : 0), A.currentTime, .08); mot.g.gain.setTargetAtTime(on ? .035 : 0, A.currentTime, .1); }
 
 let last = 0, pause = false, fN = 0, fT = 0, gutT = 0;
+// Bildrate prüfen: zu langsam → sofort eine Teilstufe sparsamer. Was einmal zu viel war, wird nicht wieder probiert, sonst ruckelt es immer neu.
+function teil(n) { stufe = n; size(); ruhe = .7; gutT = 0; if (GRAFIK[Q].foto) { D.ts = D.ts || {}; D.ts[Q] = n; save(); } }
+function messen(f) { const n = ST().length - 1, foto = GRAFIK[Q].foto;
+  if (vorF && takt < 2) { takt = f < vorF * 1.07 && Math.abs(f - 30) < 2 ? takt + 1 : 0; if (takt === 2) { grenze = Math.max(0, stufe - 2); teil(grenze); vorF = 0; return; } } vorF = 0; if (takt === 2 && f > 28) return; // Gerät zeigt selbst nur 30 Bilder (Stromsparmodus): Sparen bringt nichts
+  if (foto && f < 53 && f > 38 && ++lahm < 2) return; if (f > 53) lahm = 0;
+  if (f < (foto ? 53 : 42) && stufe < n) { lahm = 0; grenze = Math.max(grenze, stufe + 1); vorF = f; teil(Math.min(n, stufe + (f < 30 && foto ? 2 : 1))); }
+  else if (f < 30 && foto && ++zaeh > 2) { zaeh = 0; grafik(Q - 1).then(() => hinweis('Das hat geruckelt. Die Grafik ist jetzt eine Stufe niedriger.')); }
+  else if (f > 57 && stufe > grenze && ++gutT > 8) teil(stufe - 1); }
 function frame(now) { requestAnimationFrame(frame); const raw = (now - last) / 1000; last = now; if (window.TT.hand) return; const dt = Math.min(.05, Math.max(.001, raw)); if (!pause) step(dt); bild(dt); if (wacheT > 0 && (wacheT -= dt) <= 0) try { localStorage.removeItem(WACHE); } catch (e) { }
   // Bildqualität passt sich dem Gerät an
-  if ((G.mode === 'race' || G.mode === 'free') && !pause && raw < .5) { fN++; fT += raw; if (fT > 2.5) { const f = fN / fT; fN = fT = 0; if (f < 42 && stufe < STUFEN.length - 1) { stufe++; size(); gutT = -8; } else if (f < 30 && GRAFIK[Q].foto && ++zaeh > 2) { zaeh = 0; grafik(Q - 1).then(() => hinweis('Das hat geruckelt. Die Grafik ist jetzt eine Stufe niedriger.')); } else if (f > 57 && stufe > 0 && ++gutT > 6) { stufe--; size(); gutT = -8; } } } }
+  if ((G.mode === 'race' || G.mode === 'free') && !pause && raw < .5) { fN++; fT += raw; if (ruhe > 0) { ruhe -= raw; fN = fT = 0; } else if (fT > (GRAFIK[Q].foto ? 1.5 : 2.5)) { const f = fN / fT; fN = fT = 0; messen(f); } } }
 // Stufe wählen. Hohe Stufen laden erst die Fotos; stürzt das Gerät dabei ab, startet das Spiel eine Stufe niedriger.
 const WACHE = 'turbotour-grafik'; let grafikNr = 0, wacheT = 0;
 async function grafik(n, still) { n = clamp(Math.round(n) || 3, 1, 5); const nr = ++grafikNr, q = GRAFIK[n]; D.q = n; save(); grafikText();
   if (q.foto) { try { localStorage.setItem(WACHE, n); } catch (e) { } wacheT = 8; if (!FOTO.da) { $('grHin').textContent = 'Bilder werden geladen …'; try { await FOTO.laden(); } catch (e) { if (nr !== grafikNr) return; try { localStorage.removeItem(WACHE); } catch (e) { } $('grHin').textContent = 'Die Fotos konnten nicht geladen werden. Dafür braucht es einmal Internet.'; D.q = Q; save(); grafikText(true); return; } if (nr !== grafikNr) return; } }
-  Q = n; stufe = zaeh = 0; gutT = fN = fT = 0; if (q.foto) FOTO.ein(S, R); else { FOTO.aus(); FOTO.weg(); } size(); nahT = 0; const k = G.k; if (k && G.mode !== 'menu') S.update(k.x, k.z, true); grafikText(); }
+  Q = n; zaeh = grenze = vorF = takt = 0; stufe = q.foto ? clamp((D.ts && D.ts[n]) | 0, 0, FSTUFEN.length - 1) : 0; gutT = fN = fT = 0; ruhe = 2; if (q.foto) FOTO.ein(S, R); else { FOTO.aus(); FOTO.weg(); } size(); nahT = 0; const k = G.k; if (k && G.mode !== 'menu') S.update(k.x, k.z, true); grafikText(); }
 function hinweis(t) { $('grHin').textContent = t; setTimeout(() => { if ($('grHin').textContent === t) $('grHin').textContent = ''; }, 9000); }
 function grafikText(lass) { const t = GRAFIK[D.q].n; for (const q of document.querySelectorAll('.regler')) { q.querySelector('input').value = D.q; q.querySelector('b').textContent = t; } if (!lass) $('grHin').textContent = ''; }
 document.addEventListener('input', e => { if (e.target.matches('.regler input')) { const n = +e.target.value; for (const q of document.querySelectorAll('.regler')) { q.querySelector('input').value = n; q.querySelector('b').textContent = GRAFIK[n].n; } } });
@@ -254,7 +265,7 @@ document.addEventListener('change', e => { if (e.target.matches('.regler input')
 // Verliert das Gerät die Grafik, lädt das Spiel neu; bei den Fotostufen im Vordergrund (zu wenig Speicher) eine Stufe niedriger
 R.domElement.addEventListener('webglcontextlost', () => { const zuviel = Q > 3 && !document.hidden; if (zuviel) { D.q = Q - 1; save(); } try { localStorage.removeItem(WACHE); if (zuviel) sessionStorage.setItem('grafik-hin', '1'); } catch (e) { } setTimeout(() => location.reload(), 300); });
 let menuA = 0;
-function malen() { cam.updateMatrixWorld(); S.blick(cam.position); if (FOTO.an) { FOTO.malen(cam, S.SUN, GRAFIK[Q].ao, GRAFIK[Q].ms); return; } R.clear(); R.render(S.himmel, cam); R.clearDepth(); R.render(scene, cam); }
+function malen() { cam.updateMatrixWorld(); S.blick(cam.position); if (FOTO.an) { const a = FSTUFEN[stufe]; R.shadowMap.autoUpdate = false; R.shadowMap.needsUpdate = bildNr++ % a[5] === 0; FOTO.malen(cam, S.SUN, GRAFIK[Q].ao && a[4], a[3]); return; } R.shadowMap.autoUpdate = true; R.clear(); R.render(S.himmel, cam); R.clearDepth(); R.render(scene, cam); }
 function bild(dt) { const fahrt = G.mode !== 'menu'; if (fahrt && G.k) { kamera(dt); S.licht(G.k.x, G.k.z, camH, dt, G.k.g); for (const a of [G.k, ...G.ai, ...G.cars]) zeig(a, dt); dinge(G.k); S.update(G.k.x, G.k.z); S.gras(G.k.x + Math.sin(camH) * 24, G.k.z + Math.cos(camH) * 24); hud(dt); }
   else { menuA += dt * .06; const o = S.orte.dachl; cam.position.set(o.x + Math.sin(menuA) * 230, 100, o.z + Math.cos(menuA) * 230); cam.lookAt(o.x, 14, o.z); S.licht(o.x + Math.sin(menuA) * 90, o.z + Math.cos(menuA) * 90, menuA + Math.PI, dt); S.update(o.x, o.z); pfeil.visible = false; }
   for (let i = 0; i < PN; i++) { const p = PV[i]; if (p.l > 0) { p.l -= dt; PP[i * 3] += p.x * dt; PP[i * 3 + 1] += p.y * dt; PP[i * 3 + 2] += p.z * dt; p.y -= 9 * dt; if (p.l <= 0) PP[i * 3 + 1] = -99; } } pg.attributes.position.needsUpdate = pg.attributes.color.needsUpdate = true;
