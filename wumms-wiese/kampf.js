@@ -49,7 +49,7 @@
     alle() { return this.teams.flatMap(T => T.tiere).filter(k => !k.raus); }
     lebt(T) { return T.tiere.some(k => !k.raus); }
     windNeu() { this.w.wind = Math.round((this.rnd() * 2 - 1) * 10) / 10 * 170 * (this.o.thema.wind == null ? 1 : this.o.thema.wind); }
-    aufprall(k, v) { const g = 430; if (v > 170) { this.melde('plumps', { k, v }); k.quetsch = Math.min(1, v / 600); } if (v > g && !k.schirm) this.w.schaden(k, Math.min(40, (v - g) * .085)); }
+    aufprall(k, v) { const g = 430; if (v > 170) { this.melde('plumps', { k, v }); k.quetsch = Math.min(1, v / 600); } if (v > g && !k.schirm && !k.sanft) this.w.schaden(k, Math.min(40, (v - g) * .085)); }
 
     // ---------- Zugablauf ----------
     naechsterZug() {
@@ -120,7 +120,7 @@
         if (k.geht > 0) k.geht -= dt; if (k.quetsch > 0) k.quetsch = Math.max(0, k.quetsch - dt * 4);
         if (k.frei) {
           w.schritt(k, dt); if (k.salto && k.frei) k.salto = Math.max(.01, k.salto - dt * 1.25); const v = Math.hypot(k.vx, k.vy);
-          if (k.boden && !k.seil && !k.ballon && (v < 46 || (!k.wucht && v < 320))) { k.frei = false; k.wucht = false; k.vx = k.vy = 0; k.om = 0; k.w = 0; k.salto = 0; if (k.schirm) this.schirmZu(k); let n = 0; while (n++ < 4 && !w.ueberlappt(k.x, k.y + 1, k.r)) k.y++; }
+          if (k.boden && !k.seil && !k.ballon && (v < 46 || (!k.wucht && v < 320))) { k.frei = false; k.wucht = false; k.sanft = false; k.vx = k.vy = 0; k.om = 0; k.w = 0; k.salto = 0; if (k.schirm) this.schirmZu(k); let n = 0; while (n++ < 4 && !w.ueberlappt(k.x, k.y + 1, k.r)) k.y++; }
           for (const o of w.koerper) if (o !== k && !o.weg && !o.geschoss && (o.tier ? k.wucht : k.wucht && !o.paket)) { const s = w.stoss(k, o); if (s > 0 && o.tier) { o.frei = true; o.wucht = true; if (s > 200) { w.schaden(o, s * .025); w.schaden(k, s * .015); } this.melde('plumps', { k: o, v: s }); } }
         } else if (!k.graben && !w.ueberlappt(k.x, k.y + 1.5, k.r)) { let n = 0; while (n < 5 && !w.ueberlappt(k.x, k.y + 1, k.r)) { k.y++; n++; } if (n >= 5) { k.frei = true; k.schlaf = 0; k.vx = 0; k.vy = 30; } }
         if (k.y > w.wasser + 6) { k.raus = 'wasser'; k.weg = true; this.melde('nass', { k }); return; } if (k.x < -60 || k.x > W + 60) { k.vx *= .9; }
@@ -165,7 +165,7 @@
     ortWaehlen(x, y) { // Karten-Waffen
       if (!this.darf()) return false; const K = this.k, T = this.team, id = T.waffe, D = WAFFEN[id]; if (!D || D.ziel !== 'ort' || !T.vorrat[id] || K.graben) return false; const w = this.w;
       if (id === 'seil') { const luft = K.seil || (K.frei && K.seilflug); if (!luft && K.frei) return false; if (y > K.y - 4 && !K.seil && !K.frei) { this.melde('nein', { k: K, warum: 'hoch' }); return false; } if (!this.seilSchuss(K, x, y)) return false; if (!luft) this.verbrauch(id); K.seilflug = true; return true; }
-      if (id === 'hut') { if (w.ueberlappt(x, y, 12) || y > w.wasser - 10) { this.melde('nein', { k: K, warum: 'platz' }); return false; } this.verbrauch(id); this.melde('zauber', { x: K.x, y: K.y }); K.x = x; K.y = y; K.vx = K.vy = 0; K.frei = true; K.wucht = false; K.seil = K.ballon = null; this.melde('zauber', { x, y }); return true; }
+      if (id === 'hut') { if (w.ueberlappt(x, y, 12) || y > w.wasser - 10) { this.melde('nein', { k: K, warum: 'platz' }); return false; } this.verbrauch(id); this.melde('zauber', { x: K.x, y: K.y }); K.x = x; K.y = y; K.vx = K.vy = 0; K.frei = true; K.schlaf = 0; K.wucht = false; K.sanft = true; K.seil = K.ballon = null; this.melde('zauber', { x, y }); return true; }
       if (id === 'stamm') { if (Math.hypot(x - K.x, y - K.y) > 300) { this.melde('nein', { k: K, warum: 'weit' }); return false; } for (const k of w.koerper) { const c = Math.cos(this.stammW), s = Math.sin(this.stammW), dx = k.x - x, dy = k.y - y; if (Math.abs(dx * c + dy * s) < 55 + k.r && Math.abs(-dx * s + dy * c) < 8 + k.r) { this.melde('nein', { k: K, warum: 'platz' }); return false; } } this.verbrauch(id); w.balken(x, y, 110, 15, this.stammW); this.melde('stamm', { x, y, w: this.stammW }); return true; }
       this.verbrauch(id);
       if (id === 'eier') { const d = K.x < x ? 1 : -1; this.melde('huhn', { x, d }); for (let i = 0; i < 6; i++) this.nach(.9 + i * .17, () => this.aufschlag(this.geschoss('eier', x - d * 115 + d * i * 34, -30, d * 95, 130, { wf: .25, om: 3, von: null, y: Math.min(60, -30) }))); this.beenden(3); return true; }
